@@ -389,37 +389,37 @@
         <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/MoonOceans-0.2.0-macos-arm64.dmg" data-asset="MoonOceans-{v}-macos-arm64.dmg">
           <span class="os">macOS · Apple silicon</span>
           <span class="file">MoonOceans-0.2.0-macos-arm64.dmg<span class="arrow">↓</span></span>
-          <span class="size">10.5 MB</span>
+          <span class="size" data-size>10.5 MB</span>
         </a>
         <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/MoonOceans-0.2.0-macos-universal.dmg" data-asset="MoonOceans-{v}-macos-universal.dmg">
           <span class="os">macOS · Universal</span>
           <span class="file">MoonOceans-0.2.0-macos-universal.dmg<span class="arrow">↓</span></span>
-          <span class="size">16.4 MB</span>
+          <span class="size" data-size>16.4 MB</span>
         </a>
         <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/MoonOceans-0.2.0-linux-x86_64.deb" data-asset="MoonOceans-{v}-linux-x86_64.deb">
           <span class="os">Linux · x86_64</span>
           <span class="file">MoonOceans-0.2.0-linux-x86_64.deb<span class="arrow">↓</span></span>
-          <span class="size">24.9 MB</span>
+          <span class="size" data-size>24.9 MB</span>
         </a>
         <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/MoonOceans-0.2.0-windows-x64.zip" data-asset="MoonOceans-{v}-windows-x64.zip">
           <span class="os">Windows · x64</span>
           <span class="file">MoonOceans-0.2.0-windows-x64.zip<span class="arrow">↓</span></span>
-          <span class="size">10.9 MB</span>
+          <span class="size" data-size>10.9 MB</span>
         </a>
-        <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/moonoceans-macos-arm64">
+        <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/moonoceans-macos-arm64" data-asset-latest="moonoceans-macos-arm64">
           <span class="os">Standalone · macOS arm64</span>
           <span class="file">moonoceans-macos-arm64<span class="arrow">↓</span></span>
-          <span class="size">10.1 MB · no Python</span>
+          <span class="size" data-size>10.1 MB</span><span class="size" style="padding-top:0">no Python</span>
         </a>
-        <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/moonoceans-linux-x86_64">
+        <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/moonoceans-linux-x86_64" data-asset-latest="moonoceans-linux-x86_64">
           <span class="os">Standalone · Linux</span>
           <span class="file">moonoceans-linux-x86_64<span class="arrow">↓</span></span>
-          <span class="size">25.2 MB · no Python</span>
+          <span class="size" data-size>25.2 MB</span><span class="size" style="padding-top:0">no Python</span>
         </a>
-        <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/moonoceans-windows-x64.exe">
+        <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/moonoceans-windows-x64.exe" data-asset-latest="moonoceans-windows-x64.exe">
           <span class="os">Standalone · Windows</span>
           <span class="file">moonoceans-windows-x64.exe<span class="arrow">↓</span></span>
-          <span class="size">11.1 MB · no Python</span>
+          <span class="size" data-size>11.1 MB</span><span class="size" style="padding-top:0">no Python</span>
         </a>
         <a class="card" href="https://pypi.org/project/moonoceans/">
           <span class="os">Python · 3.10+</span>
@@ -523,26 +523,47 @@
   btn.addEventListener("click", () => apply(root.dataset.reading !== "dyslexic", true));
 })();
 
-// ---- refresh the pinned version from the GitHub API (best effort) ----
+// ---- follow the latest GitHub release (best effort, never breaks the page) ----
 (async () => {
   const PIN = "0.2.0";
   const REPO = "ai-nikolai/MoonOceansAgent";
+  const mb = (b) => (b / 1e6).toFixed(1) + " MB";
+
   try {
     const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`);
-    if (!res.ok) return;
-    const v = ((await res.json()).tag_name || "").replace(/^v/, "");
-    if (!v || v === PIN) return;
+    if (!res.ok) return;                       // offline or rate-limited: static pins stand
+    const rel = await res.json();
+    const v = (rel.tag_name || "").replace(/^v/, "");
+    if (!v) return;
 
-    const base = `https://github.com/${REPO}/releases/latest/download/`;
+    const byName = new Map((rel.assets || []).map((a) => [a.name, a]));
+
+    // versioned assets: "MoonOceans-{v}-macos-arm64.dmg"
     document.querySelectorAll("[data-asset]").forEach((el) => {
       const name = el.getAttribute("data-asset").replace("{v}", v);
-      el.setAttribute("href", base + name);
+      const asset = byName.get(name);
+      if (!asset) return;                      // naming changed: leave the pin alone
+      el.href = asset.browser_download_url;
       const file = el.querySelector(".file");
-      if (file) file.textContent = name;
+      if (file) file.textContent = asset.name;
+      const size = el.querySelector("[data-size]");
+      if (size) size.textContent = mb(asset.size);
     });
-    document.querySelectorAll(".ver").forEach((el) => (el.textContent = "v" + v));
-    const badge = document.getElementById("ver-badge");
-    if (badge) badge.textContent = "MoonOceans Agent v" + v;
+
+    // unversioned assets: "moonoceans-macos-arm64"
+    document.querySelectorAll("[data-asset-latest]").forEach((el) => {
+      const asset = byName.get(el.getAttribute("data-asset-latest"));
+      if (!asset) return;
+      el.href = asset.browser_download_url;
+      const size = el.querySelector("[data-size]");
+      if (size) size.textContent = mb(asset.size);
+    });
+
+    if (v !== PIN) {
+      document.querySelectorAll(".ver").forEach((el) => (el.textContent = "v" + v));
+      const badge = document.getElementById("ver-badge");
+      if (badge) badge.textContent = "MoonOceans Agent v" + v;
+    }
   } catch (e) { /* keep the pinned links */ }
 })();
 
