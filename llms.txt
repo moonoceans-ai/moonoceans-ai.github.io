@@ -1,0 +1,23 @@
+# MoonOceans Agent
+
+> A minimal, local-first desktop app for mini-code. It runs the coding agent on
+> your own machine or over SSH, and shows the session in a native window.
+> Formerly SuperAgent. Built by MoonOceans AI. License: AGPL-3.0.
+
+## Pages
+
+- [Home](https://moonoceans.com/): what MoonOceans Agent is, download links, and four facts (private by principle, you keep your data, open source, simple architecture).
+- [Docs](https://moonoceans.com/docs/): install, first run, hosts and SSH, model providers, session settings, updating, troubleshooting.
+- [Contact](https://moonoceans.com/contact/): bug reports and feature requests go to GitHub Issues; business enquiries go by email.
+
+## Install
+
+- macOS / Linux: `curl -fsSL https://moonoceans.com/install.sh | sh`
+- Windows: `irm https://moonoceans.com/install.ps1 | iex`
+- PyPI: `pipx install moonoceans`
+
+## Source
+
+- Repository: https://github.com/ai-nikolai/MoonOceansAgent
+- Releases: https://github.com/ai-nikolai/MoonOceansAgent/releases/latest
+- Organisation: https://github.com/moonoceans-ai
