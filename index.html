@@ -25,7 +25,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" rel="stylesheet">
 
 <style>
   :root {
@@ -48,9 +48,7 @@
     --river:      #7fc9e8;
     --rose:       #f3a68c;
 
-    --display: "Fraunces", "Iowan Old Style", Georgia, ui-serif, serif;
-    --text: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", -apple-system,
-            BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font: "Lexend", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
     --maxw: 1080px;
@@ -63,7 +61,7 @@
     margin: 0;
     background: var(--sky-2);
     color: var(--ink);
-    font-family: var(--text);
+    font-family: var(--font);
     font-size: 1.0625rem;
     line-height: 1.7;
     letter-spacing: .008em;
@@ -113,27 +111,14 @@
   header .wrap { display: flex; align-items: center; gap: 1rem; height: 66px; }
   .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
   .brand img { width: 28px; height: 28px; border-radius: 7px; }
-  .brand span { font-family: var(--display); font-size: 1.1rem; letter-spacing: .02em; }
+  .brand span { font-family: var(--font); font-size: 1.1rem; letter-spacing: .02em; }
   nav { margin-left: auto; display: flex; align-items: center; gap: 1.5rem; }
   nav a { text-decoration: none; color: var(--muted); font-size: .9rem; transition: color .18s; }
   nav a:hover, nav a:focus-visible { color: var(--ink); }
-  .toggle {
-    font: inherit; font-size: .82rem; letter-spacing: .04em;
-    display: inline-flex; align-items: center; gap: .45rem;
-    padding: .42rem .8rem; border-radius: 999px; cursor: pointer;
-    color: var(--soft); background: var(--panel-soft);
-    border: 1px solid var(--border-hi);
-    transition: background .18s, color .18s, border-color .18s;
-  }
-  .toggle:hover { color: var(--ink); border-color: var(--river); }
-  .toggle[aria-pressed="true"] {
-    color: #04101c; background: var(--river); border-color: var(--river); font-weight: 700;
-  }
   @media (max-width: 720px) { nav a { display: none; } nav { gap: .8rem; } }
   @media (max-width: 400px) {
     header .wrap { gap: .6rem; }
     .brand span { font-size: 1rem; }
-    .toggle { font-size: .76rem; padding: .38rem .62rem; }
   }
 
   /* ---------- type ---------- */
@@ -141,7 +126,7 @@
     font-size: .74rem; letter-spacing: .26em; text-transform: uppercase;
     color: var(--river); margin: 0 0 1.1rem;
   }
-  h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.06; margin: 0; }
+  h1, h2 { font-family: var(--font); font-weight: 500; line-height: 1.06; margin: 0; }
   h1 {
     font-size: clamp(2.05rem, 8vw, 4.35rem);
     letter-spacing: -.015em;
@@ -264,7 +249,7 @@
     grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
   }
   .creed h3 {
-    font-family: var(--display); font-weight: 400; font-size: 1.3rem;
+    font-family: var(--font); font-weight: 500; font-size: 1.15rem;
     color: var(--ember-hi); margin-bottom: .5rem;
   }
   .creed p { margin: 0; color: var(--muted); }
@@ -276,13 +261,13 @@
   /* ---------- closing ---------- */
   .closing { text-align: center; padding: clamp(2.8rem, 6vh, 4rem) 0 0; }
   .closing p {
-    text-align: center; font-family: var(--display);
+    text-align: center; font-family: var(--font);
     font-size: clamp(1.3rem, 2.8vw, 1.7rem); color: var(--soft);
     max-width: 30rem; margin: 0 auto; line-height: 1.45;
   }
 
   .closing .welcome {
-    font-family: var(--text); font-size: 1rem;
+    font-family: var(--font); font-size: 1rem;
     color: var(--rose); opacity: .92; margin-top: 1.3rem;
   }
 
@@ -293,25 +278,6 @@
   footer a:hover { color: var(--ink); }
   footer .spacer { margin-left: auto; }
   .ver { font-family: var(--mono); font-size: .82rem; }
-
-  /* ---------- reading mode (dyslexia-friendly) ---------- */
-  html[data-reading="dyslexic"] body,
-  html[data-reading="dyslexic"] h1,
-  html[data-reading="dyslexic"] h2,
-  html[data-reading="dyslexic"] h3,
-  html[data-reading="dyslexic"] .brand span,
-  html[data-reading="dyslexic"] .btn,
-  html[data-reading="dyslexic"] .toggle,
-  html[data-reading="dyslexic"] .closing p {
-    font-family: "OpenDyslexic", "Atkinson Hyperlegible Next", var(--text) !important;
-  }
-  html[data-reading="dyslexic"] body {
-    font-size: 1.125rem; line-height: 1.9;
-    letter-spacing: .025em; word-spacing: .09em;
-  }
-  html[data-reading="dyslexic"] h1 { letter-spacing: .01em; }
-  html[data-reading="dyslexic"] h2 { line-height: 1.22; }
-  html[data-reading="dyslexic"] .lede { max-width: 32rem; }
 
   :focus-visible { outline: 2px solid var(--river); outline-offset: 3px; border-radius: 4px; }
   .skip {
@@ -338,8 +304,6 @@
       <a href="#distribution">Download</a>
       <a href="#how">How it works</a>
       <a href="https://github.com/ai-nikolai/MoonOceansAgent">Source</a>
-      <button class="toggle" id="readable" type="button" aria-pressed="false"
-              title="Switch to a dyslexia-friendly typeface">Aa&nbsp;Readable</button>
     </nav>
   </div>
 </header>
@@ -527,34 +491,6 @@
 </footer>
 
 <script>
-// ---- reading mode: swap in OpenDyslexic on demand (loaded only if used) ----
-(() => {
-  const btn = document.getElementById("readable");
-  const root = document.documentElement;
-  let loaded = false;
-
-  const loadFont = () => {
-    if (loaded) return;
-    loaded = true;
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = "https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic/index.css";
-    document.head.appendChild(link);
-  };
-
-  const apply = (on, remember) => {
-    root.dataset.reading = on ? "dyslexic" : "";
-    btn.setAttribute("aria-pressed", String(on));
-    if (on) loadFont();
-    if (remember) localStorage.setItem("moonoceans-reading", on ? "dyslexic" : "base");
-  };
-
-  let saved = "base";
-  try { saved = localStorage.getItem("moonoceans-reading") || "base"; } catch (e) {}
-  apply(saved === "dyslexic", false);
-  btn.addEventListener("click", () => apply(root.dataset.reading !== "dyslexic", true));
-})();
-
 // ---- follow the latest GitHub release (best effort, never breaks the page) ----
 (async () => {
   const PIN = "0.2.1";
