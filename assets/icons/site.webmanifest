@@ -1,11 +1,11 @@
 {
-  "name": "MoonOceans",
-  "short_name": "MoonOceans",
+  "name": "MoonOceans Agent",
+  "short_name": "MoonOceans Agent",
   "description": "A minimal, local-first desktop app for mini-code.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050814",
-  "theme_color": "#2447a8",
+  "background_color": "#04101c",
+  "theme_color": "#071726",
   "icons": [
     {
       "src": "icon-192.png",

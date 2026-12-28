@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MoonOceans — SuperAgent</title>
-<meta name="description" content="MoonOceans AI builds SuperAgent: a minimal, local-first desktop app for mini-code — served from your own machine, shown in a native window, local or over SSH.">
+<title>MoonOceans Agent — a minimal, local-first desktop app for mini-code</title>
+<meta name="description" content="MoonOceans Agent (formerly SuperAgent) wraps mini-code's headless NDJSON protocol in a quiet, fast interface served from your own machine and shown in a native window — local or over SSH.">
 
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/icons/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/assets/icons/site.webmanifest">
-<meta name="theme-color" content="#050814">
+<meta name="theme-color" content="#071726">
 
-<meta property="og:title" content="MoonOceans — SuperAgent">
+<meta property="og:title" content="MoonOceans Agent">
 <meta property="og:description" content="A minimal, local-first desktop app for mini-code.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://moonoceans.com/">
@@ -22,315 +22,386 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://moonoceans.com/assets/icons/og-image.png">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+
 <style>
   :root {
-    --ink:        #eaf0ff;
-    --soft:       #b9c6e4;
-    --muted:      #8a9bbd;
-    --faint:      #5d6c8c;
+    /* MoonOceans theme — lifted from the app's own palette (docs/THEME.md) */
+    --sky-1:      #04101c;
+    --sky-2:      #071726;
+    --panel:      #0d2334;
+    --panel-soft: rgba(127, 201, 232, .055);
+    --border:     #14304a;
+    --border-hi:  #24506e;
 
-    --midnight:   #050814;
-    --dusk:       #0a1024;
-    --panel:      rgba(140,170,255,.045);
-    --panel-hi:   rgba(140,170,255,.085);
-    --border:     rgba(140,170,255,.16);
-    --border-hi:  rgba(140,170,255,.32);
+    --ink:        #e8f2f8;
+    --soft:       #bcd4e4;
+    --muted:      #88a6bc;
+    --faint:      #5d7d94;
 
-    --blue:       #5b8cff;
-    --blue-deep:  #2447a8;
-    --ember:      #e04a2c;
-    --ember-light:#ff7a52;
-    --gold:       #ffc844;
+    --ember:      #e8704f;
+    --ember-hi:   #f58c6b;
+    --moon-1:     #ff8a63;
+    --moon-2:     #b3372a;
+    --river:      #7fc9e8;
 
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, ui-serif, serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", sans-serif;
+    --display: "Fraunces", "Iowan Old Style", Georgia, ui-serif, serif;
+    --text: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", -apple-system,
+            BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
     --maxw: 1080px;
   }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+
   body {
     margin: 0;
-    background: var(--midnight);
+    background: var(--sky-2);
     color: var(--ink);
-    font: 16px/1.65 var(--sans);
+    font-family: var(--text);
+    font-size: 1.0625rem;              /* 17px — comfortable at arm's length */
+    line-height: 1.7;
+    letter-spacing: .008em;            /* a touch of air between letters */
+    word-spacing: .02em;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
   a { color: inherit; }
+  p { text-align: left; }              /* ragged right: easier to track lines */
 
-  /* ---------- atmospheric backdrop ---------- */
+  /* ---------- atmosphere ---------- */
   .sky {
-    position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    position: fixed; inset: 0; z-index: -3; pointer-events: none;
     background:
-      radial-gradient(1100px 620px at 50% 122%, rgba(224,74,44,.55), transparent 62%),
-      radial-gradient(900px 520px at 12% -12%, rgba(91,140,255,.26), transparent 60%),
-      radial-gradient(700px 420px at 92% 6%, rgba(36,71,168,.30), transparent 62%),
-      linear-gradient(180deg, #04060f 0%, #071026 52%, #080a16 100%);
+      radial-gradient(900px 520px at 78% -8%,  rgba(232,112,79,.16), transparent 62%),
+      radial-gradient(1100px 700px at 50% 118%, rgba(31,110,160,.34), transparent 64%),
+      linear-gradient(180deg, #04101c 0%, #071726 48%, #040d17 100%);
   }
-  .sky::after {       /* starfield */
-    content: ""; position: absolute; inset: 0; opacity: .85;
+  .sky::after {                        /* the starfield */
+    content: ""; position: absolute; inset: 0;
     background-image:
-      radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.75) 50%, transparent 51%),
-      radial-gradient(1.2px 1.2px at 27% 42%, rgba(200,220,255,.55) 50%, transparent 51%),
-      radial-gradient(1.6px 1.6px at 41% 12%, rgba(255,255,255,.60) 50%, transparent 51%),
-      radial-gradient(1.1px 1.1px at 58% 30%, rgba(255,214,170,.55) 50%, transparent 51%),
-      radial-gradient(1.4px 1.4px at 69% 9%,  rgba(255,255,255,.50) 50%, transparent 51%),
-      radial-gradient(1.2px 1.2px at 82% 34%, rgba(190,210,255,.50) 50%, transparent 51%),
-      radial-gradient(1.7px 1.7px at 91% 20%, rgba(255,255,255,.62) 50%, transparent 51%),
-      radial-gradient(1.1px 1.1px at 34% 61%, rgba(255,255,255,.35) 50%, transparent 51%),
-      radial-gradient(1.3px 1.3px at 76% 58%, rgba(255,235,200,.40) 50%, transparent 51%),
-      radial-gradient(1.2px 1.2px at 52% 74%, rgba(255,255,255,.28) 50%, transparent 51%);
+      radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.72) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 27% 42%, rgba(190,220,255,.52) 50%, transparent 51%),
+      radial-gradient(1.6px 1.6px at 41% 11%, rgba(255,255,255,.58) 50%, transparent 51%),
+      radial-gradient(1.1px 1.1px at 58% 29%, rgba(255,214,170,.55) 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 69% 8%,  rgba(255,255,255,.48) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 83% 33%, rgba(190,210,255,.48) 50%, transparent 51%),
+      radial-gradient(1.7px 1.7px at 91% 19%, rgba(255,255,255,.60) 50%, transparent 51%),
+      radial-gradient(1.1px 1.1px at 34% 63%, rgba(255,255,255,.30) 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 76% 58%, rgba(255,235,200,.34) 50%, transparent 51%);
   }
-  .grain {           /* paper grain, very subtle */
-    position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    opacity: .035; mix-blend-mode: overlay;
+  .grain {
+    position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    opacity: .04; mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  /* ---------- shell ---------- */
   .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 1.5rem; }
 
+  /* ---------- header ---------- */
   header {
-    position: sticky; top: 0; z-index: 10;
-    backdrop-filter: blur(14px) saturate(140%);
-    background: linear-gradient(180deg, rgba(5,8,20,.82), rgba(5,8,20,.35));
-    border-bottom: 1px solid rgba(140,170,255,.10);
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(16px) saturate(140%);
+    background: linear-gradient(180deg, rgba(4,16,28,.88), rgba(4,16,28,.42));
+    border-bottom: 1px solid rgba(36,80,110,.5);
   }
-  header .wrap { display: flex; align-items: center; gap: 1rem; height: 62px; }
-  .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
-  .brand img { width: 26px; height: 26px; border-radius: 7px; }
-  .brand span {
-    font-family: var(--serif); font-size: 1.06rem; letter-spacing: .06em;
-  }
-  nav { margin-left: auto; display: flex; gap: 1.6rem; }
+  header .wrap { display: flex; align-items: center; gap: 1rem; height: 66px; }
+  .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  .brand span { font-family: var(--display); font-size: 1.1rem; letter-spacing: .02em; }
+  nav { margin-left: auto; display: flex; align-items: center; gap: 1.5rem; }
   nav a {
-    text-decoration: none; color: var(--muted); font-size: .85rem;
-    letter-spacing: .04em; transition: color .18s;
+    text-decoration: none; color: var(--muted); font-size: .9rem;
+    transition: color .18s;
   }
-  nav a:hover { color: var(--ink); }
-  @media (max-width: 620px) { nav { gap: 1.1rem; } nav a { font-size: .8rem; } }
+  nav a:hover, nav a:focus-visible { color: var(--ink); }
+  .toggle {
+    font: inherit; font-size: .82rem; letter-spacing: .04em;
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .42rem .8rem; border-radius: 999px; cursor: pointer;
+    color: var(--soft); background: var(--panel-soft);
+    border: 1px solid var(--border-hi);
+    transition: background .18s, color .18s, border-color .18s;
+  }
+  .toggle:hover { color: var(--ink); border-color: var(--river); }
+  .toggle[aria-pressed="true"] {
+    color: #04101c; background: var(--river); border-color: var(--river); font-weight: 700;
+  }
+  @media (max-width: 720px) { nav a { display: none; } nav { gap: .8rem; } }
 
-  /* ---------- typography ---------- */
+  /* ---------- type ---------- */
   .eyebrow {
-    font-size: .72rem; letter-spacing: .30em; text-transform: uppercase;
-    color: var(--muted); margin: 0 0 1.1rem;
+    font-size: .74rem; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--river); margin: 0 0 1.1rem;
   }
-  h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.012em; }
-  h1 { font-size: clamp(2.6rem, 7.4vw, 4.6rem); line-height: 1.02; margin: 0; }
-  h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.12; margin: 0 0 .7rem; }
-  h3 { font-size: .95rem; margin: 0; font-weight: 600; letter-spacing: .01em; }
-  .lede { color: var(--soft); font-size: 1.08rem; max-width: 40rem; }
+  h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.06; margin: 0; }
+  h1 {
+    font-size: clamp(2.5rem, 7vw, 4.35rem);
+    letter-spacing: -.015em;
+    background: linear-gradient(96deg, #ffffff 8%, var(--river) 46%, var(--ember-hi) 92%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  h2 { font-size: clamp(1.7rem, 3.2vw, 2.35rem); letter-spacing: -.01em; margin-bottom: .7rem; }
+  h3 { font-size: 1rem; font-weight: 700; letter-spacing: .005em; margin: 0; }
+  .lede { color: var(--soft); font-size: 1.09rem; max-width: 40rem; }
+  .lede strong { color: var(--ink); font-weight: 600; }
   .rule {
     height: 1px; border: 0; margin: 0;
-    background: linear-gradient(90deg, transparent,
-                rgba(91,140,255,.35) 18%, rgba(224,74,44,.45) 55%, transparent 92%);
+    background: linear-gradient(90deg, transparent, rgba(127,201,232,.42) 20%,
+                rgba(232,112,79,.5) 58%, transparent 94%);
   }
 
   /* ---------- hero ---------- */
-  .hero { padding: clamp(3.5rem, 9vh, 6.5rem) 0 clamp(4rem, 9vh, 6rem); }
+  .hero { position: relative; padding: clamp(3rem, 8vh, 5.5rem) 0 clamp(2rem, 5vh, 3.5rem); }
   .hero .wrap {
     display: grid; gap: clamp(2rem, 5vw, 4rem);
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
     align-items: center;
   }
-  @media (max-width: 860px) {
-    .hero .wrap { grid-template-columns: 1fr; text-align: center; }
-    .hero .lede { margin-inline: auto; }
-    .hero .cta { justify-content: center; }
+  @media (max-width: 880px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero .art { order: -1; }
   }
-  .cta { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2.1rem; }
   .btn {
     display: inline-flex; align-items: center; gap: .55rem;
-    padding: .82rem 1.35rem; border-radius: 999px;
-    text-decoration: none; font-size: .92rem; font-weight: 600;
-    border: 1px solid var(--border-hi); color: var(--ink);
-    background: var(--panel); transition: transform .18s, border-color .18s, background .18s, box-shadow .25s;
+    padding: .85rem 1.4rem; border-radius: 999px; text-decoration: none;
+    font-size: .95rem; font-weight: 700; letter-spacing: .01em;
+    border: 1px solid var(--border-hi); color: var(--ink); background: var(--panel-soft);
+    transition: transform .18s, border-color .18s, background .18s, box-shadow .25s;
   }
-  .btn:hover { transform: translateY(-1px); border-color: rgba(140,170,255,.55); background: var(--panel-hi); }
+  .btn:hover { transform: translateY(-2px); border-color: var(--river); background: rgba(127,201,232,.1); }
   .btn.primary {
-    border-color: transparent; color: #0a0d18; font-weight: 700;
-    background: linear-gradient(135deg, #ffb347 0%, var(--ember-light) 45%, var(--ember) 100%);
-    box-shadow: 0 10px 34px rgba(224,74,44,.34);
+    border-color: transparent; color: #170a07;
+    background: linear-gradient(120deg, #ffb083 0%, var(--ember-hi) 42%, var(--moon-2) 100%);
+    box-shadow: 0 12px 38px rgba(232,112,79,.36);
   }
-  .btn.primary:hover { box-shadow: 0 14px 44px rgba(224,74,44,.48); }
-  .btn.ghost { background: transparent; }
-  .meta { color: var(--faint); font-size: .8rem; letter-spacing: .04em; margin-top: 1.1rem; }
+  .btn.primary:hover { box-shadow: 0 16px 48px rgba(232,112,79,.5); }
+  .meta { color: var(--faint); font-size: .84rem; margin-top: 1.15rem; letter-spacing: .01em; }
 
-  /* crescent artwork */
-  .art { position: relative; display: flex; justify-content: center; }
-  .art svg { width: min(100%, 400px); height: auto; overflow: visible; }
-  @media (prefers-reduced-motion: no-preference) {
-    .art svg { animation: drift 16s ease-in-out infinite alternate; }
-    @keyframes drift { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
+  /* the plate: the brand mark, large */
+  .art { display: flex; justify-content: center; }
+  .plate {
+    position: relative; width: min(100%, 400px); aspect-ratio: 1;
+    border-radius: 26px; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(127,201,232,.16),
+                0 0 90px rgba(232,112,79,.22);
   }
-  .rise { animation: rise .9s cubic-bezier(.2,.7,.3,1) both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+  .plate svg { display: block; width: 100%; height: 100%; }
+  .plate::after {                    /* moon river shimmer over the water */
+    content: ""; position: absolute; left: 34%; right: 34%; top: 60%; bottom: 0;
+    background: linear-gradient(180deg, rgba(255,184,154,.35), rgba(127,201,232,.18) 55%, transparent);
+    filter: blur(6px); opacity: .9;
+    animation: shimmer 7s ease-in-out infinite alternate;
+  }
+  @keyframes shimmer { from { opacity: .35; transform: translateY(-4px) } to { opacity: .95; transform: translateY(3px) } }
+  @media (prefers-reduced-motion: reduce) { .plate::after { animation: none } }
+
+  .rise { animation: rise .85s cubic-bezier(.2,.7,.3,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none } }
+
+  /* ---------- waves at the horizon ---------- */
+  .waves { display: block; width: 100%; height: auto; margin-top: -1px; opacity: .85; }
 
   /* ---------- sections ---------- */
-  section { padding: clamp(3.5rem, 8vh, 5.5rem) 0; }
-  .sec-head { margin-bottom: 2.4rem; }
-  .sec-head .lede { margin-top: .6rem; }
+  section { padding: clamp(3.2rem, 7vh, 5rem) 0; }
+  .sec-head { margin-bottom: 2.3rem; }
+  .sec-head .lede { margin-top: .65rem; }
 
   /* terminal */
   .term {
-    border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-    background: linear-gradient(180deg, rgba(8,14,30,.85), rgba(6,10,22,.85));
-    box-shadow: 0 22px 60px rgba(0,0,0,.45);
+    border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(6,20,33,.9), rgba(4,14,24,.9));
+    box-shadow: 0 26px 60px rgba(0,0,0,.45);
   }
   .term-bar {
     display: flex; align-items: center; gap: .5rem; padding: .7rem 1rem;
-    border-bottom: 1px solid var(--border); background: rgba(140,170,255,.05);
+    border-bottom: 1px solid var(--border); background: rgba(127,201,232,.05);
   }
-  .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(140,170,255,.28); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(127,201,232,.3); }
   .dot.ember { background: var(--ember); }
-  .term-bar span { margin-left: .5rem; font-size: .74rem; letter-spacing: .1em; color: var(--faint); text-transform: uppercase; }
+  .term-bar span { margin-left: .5rem; font-size: .74rem; letter-spacing: .12em; color: var(--faint); text-transform: uppercase; }
   pre {
-    margin: 0; padding: 1.25rem 1.2rem; overflow-x: auto;
-    font: .875rem/1.75 var(--mono); color: var(--soft);
+    margin: 0; padding: 1.3rem 1.25rem; overflow-x: auto;
+    font: .875rem/1.85 var(--mono); color: var(--soft);
   }
-  pre .p { color: var(--ember-light); user-select: none; }
+  pre .p { color: var(--ember-hi); user-select: none; }
   pre .c { color: var(--faint); }
   pre b { color: var(--ink); font-weight: 500; }
 
-  /* download grid */
+  /* download cards */
   .cards {
     display: grid; gap: 1rem; margin-top: 2.2rem;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
   }
   a.card {
     display: flex; flex-direction: column; gap: .35rem;
-    padding: 1.15rem 1.2rem; border-radius: 14px; text-decoration: none;
-    border: 1px solid var(--border); background: var(--panel);
+    padding: 1.15rem 1.2rem; border-radius: 16px; text-decoration: none;
+    border: 1px solid var(--border); background: var(--panel-soft);
     transition: border-color .2s, background .2s, transform .2s;
   }
-  a.card:hover { border-color: rgba(224,74,44,.55); background: var(--panel-hi); transform: translateY(-2px); }
-  .card .os { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  a.card:hover {
+    border-color: rgba(232,112,79,.6); background: rgba(127,201,232,.09);
+    transform: translateY(-2px);
+  }
+  .card .os { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--river); }
   .card .file { font-family: var(--mono); font-size: .82rem; color: var(--soft); word-break: break-all; }
-  .card .size { margin-top: auto; padding-top: .6rem; font-size: .78rem; color: var(--faint); }
-  .card .arrow { float: right; color: var(--ember-light); }
+  .card .size { margin-top: auto; padding-top: .7rem; font-size: .8rem; color: var(--faint); }
+  .card .arrow { float: right; color: var(--ember-hi); }
 
-  .also { margin-top: 1.6rem; color: var(--muted); font-size: .875rem; }
+  .also { margin-top: 1.7rem; color: var(--muted); font-size: .92rem; }
   .also code {
     font-family: var(--mono); font-size: .82rem; padding: .15rem .45rem; border-radius: 6px;
-    background: rgba(140,170,255,.08); border: 1px solid var(--border); color: var(--soft);
+    background: rgba(127,201,232,.09); border: 1px solid var(--border); color: var(--soft);
   }
   .also a { color: var(--soft); }
 
-  /* features */
-  .grid2 { display: grid; gap: 1.6rem 2.6rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  .feat h3 { display: flex; align-items: baseline; gap: .6rem; }
+  /* craft */
+  .grid2 { display: grid; gap: 1.9rem 2.6rem; grid-template-columns: repeat(auto-fit, minmax(272px, 1fr)); }
   .feat .n {
-    font-family: var(--serif); font-size: .9rem; color: var(--ember-light);
-    letter-spacing: .1em;
+    font-family: var(--display); font-size: .92rem; color: var(--ember-hi);
+    letter-spacing: .12em; margin-right: .55rem;
   }
-  .feat p { margin: .45rem 0 0; color: var(--muted); font-size: .92rem; }
+  .feat p { margin: .5rem 0 0; color: var(--muted); font-size: .96rem; }
+  .feat code { font-family: var(--mono); font-size: .85em; color: var(--soft); }
 
   /* ---------- footer ---------- */
-  footer { padding: 2.6rem 0 3.4rem; color: var(--faint); font-size: .82rem; }
+  footer { padding: 2.6rem 0 3.6rem; color: var(--faint); font-size: .86rem; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: .8rem 1.6rem; align-items: center; }
   footer a { color: var(--muted); text-decoration: none; }
   footer a:hover { color: var(--ink); }
   footer .spacer { margin-left: auto; }
-  .ver { font-family: var(--mono); }
+  .ver { font-family: var(--mono); font-size: .82rem; }
+
+  /* ---------- reading mode (dyslexia-friendly) ---------- */
+  html[data-reading="dyslexic"] body,
+  html[data-reading="dyslexic"] h1,
+  html[data-reading="dyslexic"] h2,
+  html[data-reading="dyslexic"] h3,
+  html[data-reading="dyslexic"] .brand span,
+  html[data-reading="dyslexic"] .btn,
+  html[data-reading="dyslexic"] .toggle {
+    font-family: "OpenDyslexic", "Atkinson Hyperlegible Next", var(--text) !important;
+  }
+  html[data-reading="dyslexic"] body {
+    font-size: 1.125rem; line-height: 1.9;
+    letter-spacing: .025em; word-spacing: .09em;
+  }
+  html[data-reading="dyslexic"] h1 { letter-spacing: .01em; }
+  html[data-reading="dyslexic"] h2 { line-height: 1.22; }
+  html[data-reading="dyslexic"] .lede { max-width: 36rem; }
+
+  :focus-visible { outline: 2px solid var(--river); outline-offset: 3px; border-radius: 4px; }
+  .skip {
+    position: absolute; left: -9999px; top: 0; z-index: 99;
+    background: var(--river); color: #04101c; padding: .7rem 1rem; border-radius: 0 0 8px 0;
+    font-weight: 700;
+  }
+  .skip:focus { left: 0; }
 </style>
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
 <div class="sky" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
 <header>
   <div class="wrap">
     <a class="brand" href="/">
-      <img src="/assets/icons/icon-192.png" alt="" width="26" height="26">
+      <img src="/assets/icons/icon-192.png" alt="" width="28" height="28">
       <span>MoonOceans</span>
     </a>
     <nav>
       <a href="#distribution">Distribution</a>
       <a href="#craft">Craft</a>
-      <a href="https://github.com/ai-nikolai/SuperAgent">Source</a>
+      <a href="https://github.com/ai-nikolai/MoonOceansAgent">Source</a>
+      <button class="toggle" id="readable" type="button" aria-pressed="false"
+              title="Switch to a dyslexia-friendly typeface">Aa&nbsp;Readable</button>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="main">
 
   <!-- ============ HERO ============ -->
   <div class="hero">
     <div class="wrap">
       <div class="rise">
         <p class="eyebrow">MoonOceans AI</p>
-        <h1>SuperAgent</h1>
+        <h1>MoonOceans&nbsp;Agent</h1>
         <p class="lede">
-          A minimal, local-first desktop app for mini-code. A quiet, fast
-          interface served from your own machine and shown in a native window —
-          local or over SSH.
+          A minimal, local-first desktop app for mini-code — a quiet, fast
+          interface served from your own machine and shown in a native window,
+          local or over SSH. <strong>Formerly SuperAgent.</strong>
         </p>
         <div class="cta">
-          <a class="btn primary" href="#distribution">Download&nbsp;· <span class="ver">v0.1.48</span></a>
-          <a class="btn ghost" href="https://github.com/ai-nikolai/SuperAgent">Read the source</a>
+          <a class="btn primary" href="#distribution">Download&nbsp;· <span class="ver">v0.2.0</span></a>
+          <a class="btn" href="https://github.com/ai-nikolai/MoonOceansAgent">Read the source</a>
         </div>
         <p class="meta">AGPL-3.0 · macOS · Linux · Windows · Python 3.10+</p>
       </div>
 
       <div class="art rise" style="animation-delay:.12s">
-        <svg viewBox="0 0 400 400" role="img" aria-label="A crescent moon in a blue and red solar gradient">
-          <defs>
-            <linearGradient id="solar" x1="0" y1="0" x2="0.35" y2="1">
-              <stop offset="0" stop-color="#5b8cff"/>
-              <stop offset=".48" stop-color="#8a6cf0"/>
-              <stop offset="1" stop-color="#e04a2c"/>
-            </linearGradient>
-            <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#9ab6ff" stop-opacity=".55"/>
-              <stop offset="1" stop-color="#ff7a52" stop-opacity=".55"/>
-            </linearGradient>
-            <radialGradient id="glow" cx=".5" cy=".5" r=".5">
-              <stop offset="0" stop-color="#ff7a52" stop-opacity=".45"/>
-              <stop offset=".55" stop-color="#e04a2c" stop-opacity=".14"/>
-              <stop offset="1" stop-color="#e04a2c" stop-opacity="0"/>
-            </radialGradient>
-            <mask id="crescent">
-              <circle cx="200" cy="200" r="118" fill="#fff"/>
-              <circle cx="243" cy="163" r="101" fill="#000"/>
-            </mask>
-            <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="26"/>
-            </filter>
-          </defs>
-
-          <circle cx="200" cy="200" r="186" fill="url(#glow)" filter="url(#soft)"/>
-          <circle cx="200" cy="200" r="136" fill="none" stroke="url(#rim)" stroke-width="1"/>
-          <circle cx="200" cy="200" r="168" fill="none" stroke="url(#rim)" stroke-width=".6" stroke-opacity=".5"/>
-          <circle cx="200" cy="200" r="118" fill="url(#solar)" mask="url(#crescent)"/>
-
-          <g fill="#fff">
-            <circle cx="52" cy="96" r="1.6" opacity=".7"/>
-            <circle cx="332" cy="74" r="1.3" opacity=".5"/>
-            <circle cx="318" cy="286" r="1.8" opacity=".6"/>
-            <circle cx="74" cy="298" r="1.2" opacity=".45"/>
-            <circle cx="150" cy="40" r="1.1" opacity=".5"/>
-          </g>
-        </svg>
+        <div class="plate">
+          <svg viewBox="0 0 64 64" role="img" aria-label="A red crescent moon over the night ocean with a moon river">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#08182a"/><stop offset="1" stop-color="#16344f"/>
+              </linearGradient>
+              <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0b2438"/><stop offset="1" stop-color="#030a12"/>
+              </linearGradient>
+              <radialGradient id="moon" cx="0.35" cy="0.28" r="0.85">
+                <stop offset="0" stop-color="#ff8a63"/><stop offset="1" stop-color="#b3372a"/>
+              </radialGradient>
+              <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffb89a" stop-opacity="0.95"/>
+                <stop offset="0.45" stop-color="#7fc9e8" stop-opacity="0.82"/>
+                <stop offset="1" stop-color="#4a9fd0" stop-opacity="0.32"/>
+              </linearGradient>
+              <mask id="crescent" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+                <circle cx="32" cy="22" r="10.5" fill="#fff"/>
+                <circle cx="26.4" cy="17.9" r="9.2" fill="#000"/>
+              </mask>
+            </defs>
+            <rect width="64" height="64" fill="url(#sky)"/>
+            <circle cx="32" cy="22" r="16" fill="#e0402a" opacity="0.16"/>
+            <circle cx="32" cy="22" r="10.5" fill="url(#moon)" mask="url(#crescent)"/>
+            <path d="M0 38.5 q8 -2.6 16 0 t16 0 t16 0 t16 0 V64 H0 Z" fill="url(#sea)"/>
+            <path d="M28.4 38.5 L35.6 38.5 L40.6 64 L23.4 64 Z" fill="url(#river)"/>
+            <g stroke="#cfeaf7" stroke-linecap="round" opacity="0.5">
+              <path d="M26.6 43 h11" stroke-width="1.1"/>
+              <path d="M25 48 h14.5" stroke-width="1.1"/>
+              <path d="M27.5 52.5 h9.5" stroke-width="1"/>
+              <path d="M24.4 57 h15.2" stroke-width="1"/>
+            </g>
+          </svg>
+        </div>
       </div>
     </div>
   </div>
 
-  <hr class="rule">
+  <svg class="waves" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 44 q120 -16 240 0 t240 0 t240 0 t240 0 t240 0 t240 0 V90 H0 Z" fill="rgba(127,201,232,.06)"/>
+    <path d="M0 58 q150 -14 300 0 t300 0 t300 0 t300 0 t240 0 V90 H0 Z" fill="rgba(232,112,79,.07)"/>
+  </svg>
 
   <!-- ============ DISTRIBUTION ============ -->
   <section id="distribution">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">The distribution</p>
-        <h2>Take SuperAgent home</h2>
+        <h2>Take MoonOceans Agent home</h2>
         <p class="lede">
-          One command installs the standalone build on macOS or Linux; Windows has
-          its own one-liner. Prefer a desktop bundle? Grab the installer for your
-          platform below.
+          One command installs the standalone build on macOS or Linux; Windows
+          has its own one-liner. Prefer a desktop bundle? Take the installer for
+          your platform.
         </p>
       </div>
 
@@ -346,60 +417,61 @@
 <span class="p">></span> irm <b>https://moonoceans.com/install.ps1</b> | iex
 
 <span class="c"># …or from PyPI</span>
-<span class="p">$</span> pipx install superagent-desktop</pre>
+<span class="p">$</span> pipx install <b>moonoceans</b></pre>
       </div>
 
       <div class="cards">
-        <a class="card" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-0.1.48-macos-arm64.dmg" data-asset="SuperAgent-{v}-macos-arm64.dmg">
+        <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/MoonOceans-0.2.0-macos-arm64.dmg" data-asset="MoonOceans-{v}-macos-arm64.dmg">
           <span class="os">macOS · Apple silicon</span>
-          <span class="file">SuperAgent-0.1.48-macos-arm64.dmg<span class="arrow">↓</span></span>
-          <span class="size">10.1 MB · desktop bundle</span>
+          <span class="file">MoonOceans-0.2.0-macos-arm64.dmg<span class="arrow">↓</span></span>
+          <span class="size">10.5 MB · desktop bundle</span>
         </a>
-        <a class="card" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-0.1.48-macos-universal.dmg" data-asset="SuperAgent-{v}-macos-universal.dmg">
+        <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/MoonOceans-0.2.0-macos-universal.dmg" data-asset="MoonOceans-{v}-macos-universal.dmg">
           <span class="os">macOS · Universal</span>
-          <span class="file">SuperAgent-0.1.48-macos-universal.dmg<span class="arrow">↓</span></span>
-          <span class="size">16.0 MB · Intel + Apple silicon</span>
+          <span class="file">MoonOceans-0.2.0-macos-universal.dmg<span class="arrow">↓</span></span>
+          <span class="size">16.4 MB · Intel + Apple silicon</span>
         </a>
-        <a class="card" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-0.1.48-linux-x86_64.deb" data-asset="SuperAgent-{v}-linux-x86_64.deb">
+        <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/MoonOceans-0.2.0-linux-x86_64.deb" data-asset="MoonOceans-{v}-linux-x86_64.deb">
           <span class="os">Linux · x86_64</span>
-          <span class="file">SuperAgent-0.1.48-linux-x86_64.deb<span class="arrow">↓</span></span>
-          <span class="size">24.6 MB · also .tar.gz</span>
+          <span class="file">MoonOceans-0.2.0-linux-x86_64.deb<span class="arrow">↓</span></span>
+          <span class="size">24.9 MB · also .tar.gz</span>
         </a>
-        <a class="card" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-0.1.48-windows-x64.zip" data-asset="SuperAgent-{v}-windows-x64.zip">
+        <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/MoonOceans-0.2.0-windows-x64.zip" data-asset="MoonOceans-{v}-windows-x64.zip">
           <span class="os">Windows · x64</span>
-          <span class="file">SuperAgent-0.1.48-windows-x64.zip<span class="arrow">↓</span></span>
-          <span class="size">10.6 MB · desktop bundle</span>
+          <span class="file">MoonOceans-0.2.0-windows-x64.zip<span class="arrow">↓</span></span>
+          <span class="size">10.9 MB · desktop bundle</span>
         </a>
-        <a class="card" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/superagent-macos-arm64">
+        <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/moonoceans-macos-arm64">
           <span class="os">Standalone · macOS arm64</span>
-          <span class="file">superagent-macos-arm64<span class="arrow">↓</span></span>
-          <span class="size">9.9 MB · single file, no Python</span>
+          <span class="file">moonoceans-macos-arm64<span class="arrow">↓</span></span>
+          <span class="size">10.1 MB · single file, no Python</span>
         </a>
-        <a class="card" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/superagent-linux-x86_64">
+        <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/moonoceans-linux-x86_64">
           <span class="os">Standalone · Linux</span>
-          <span class="file">superagent-linux-x86_64<span class="arrow">↓</span></span>
-          <span class="size">25.0 MB · single file, no Python</span>
+          <span class="file">moonoceans-linux-x86_64<span class="arrow">↓</span></span>
+          <span class="size">25.2 MB · single file, no Python</span>
         </a>
-        <a class="card" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/superagent-windows-x64.exe">
+        <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/moonoceans-windows-x64.exe">
           <span class="os">Standalone · Windows</span>
-          <span class="file">superagent-windows-x64.exe<span class="arrow">↓</span></span>
-          <span class="size">10.8 MB · single file, no Python</span>
+          <span class="file">moonoceans-windows-x64.exe<span class="arrow">↓</span></span>
+          <span class="size">11.1 MB · single file, no Python</span>
         </a>
-        <a class="card" href="https://pypi.org/project/superagent-desktop/">
+        <a class="card" href="https://pypi.org/project/moonoceans/">
           <span class="os">Python · 3.10+</span>
-          <span class="file">pipx install superagent-desktop<span class="arrow">↗</span></span>
+          <span class="file">pipx install moonoceans<span class="arrow">↗</span></span>
           <span class="size">PyPI · pinned mini-code runtime</span>
         </a>
       </div>
 
       <p class="also">
         Every build is published on
-        <a href="https://github.com/ai-nikolai/SuperAgent/releases/latest">GitHub Releases</a>
+        <a href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest">GitHub Releases</a>
         with a
-        <a href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
+        <a href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
         manifest. The installer scripts are mirrored at
         <a href="/install.sh"><code>/install.sh</code></a> and
-        <a href="/install.ps1"><code>/install.ps1</code></a>.
+        <a href="/install.ps1"><code>/install.ps1</code></a>; the command they
+        install is <code>moonoceans</code>.
       </p>
     </div>
   </section>
@@ -423,7 +495,7 @@
         </div>
         <div class="feat">
           <h3><span class="n">02</span> A native window</h3>
-          <p>On macOS SuperAgent compiles a tiny cached <code>WKWebView</code>
+          <p>On macOS MoonOceans compiles a tiny cached <code>WKWebView</code>
              shell with the system Swift toolchain — no browser tab, no Chromium
              download.</p>
         </div>
@@ -444,9 +516,9 @@
              build step, no framework, no telemetry.</p>
         </div>
         <div class="feat">
-          <h3><span class="n">06</span> Two themes, one accent</h3>
-          <p>Solar Light and Solar Night — warm paper by day, ember-lit night
-             by night, with the crescent mark inheriting the accent.</p>
+          <h3><span class="n">06</span> Three themes, one moon</h3>
+          <p>Solar Light, Solar Night and MoonOceans — night-ocean blues with
+             the red crescent as accent and the moon river as the link colour.</p>
         </div>
       </div>
     </div>
@@ -460,39 +532,64 @@
   <div class="wrap">
     <span>© <span id="year">2026</span> MoonOceans AI</span>
     <a href="https://github.com/moonoceans-ai">github.com/moonoceans-ai</a>
-    <a href="https://github.com/ai-nikolai/SuperAgent">SuperAgent source</a>
+    <a href="https://github.com/ai-nikolai/MoonOceansAgent">MoonOceans Agent source</a>
     <span class="spacer"></span>
-    <span class="ver" id="ver-badge">SuperAgent v0.1.48</span>
+    <span class="ver" id="ver-badge">MoonOceans Agent v0.2.0</span>
   </div>
 </footer>
 
 <script>
-// Progressive enhancement: refresh the pinned version from the GitHub API.
-// If the API is unreachable or rate-limited (60 req/h per IP, unauthenticated),
-// the statically pinned v0.1.48 links above remain valid — old release assets
-// are never removed, so a stale pin simply 404s nothing.
-(async () => {
-  const V = "0.1.48";
-  try {
-    const res = await fetch("https://api.github.com/repos/ai-nikolai/SuperAgent/releases/latest");
-    if (!res.ok) return;
-    const tag = (await res.json()).tag_name || "";
-    const v = tag.replace(/^v/, "");
-    if (!v || v === V) return;
+// ---- reading mode: swap in OpenDyslexic on demand (loaded only if used) ----
+(() => {
+  const btn = document.getElementById("readable");
+  const root = document.documentElement;
+  let loaded = false;
 
-    const base = "https://github.com/ai-nikolai/SuperAgent/releases/latest/download/";
+  const loadFont = () => {
+    if (loaded) return;
+    loaded = true;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic/index.css";
+    document.head.appendChild(link);
+  };
+
+  const apply = (on, remember) => {
+    root.dataset.reading = on ? "dyslexic" : "";
+    btn.setAttribute("aria-pressed", String(on));
+    if (on) loadFont();
+    if (remember) localStorage.setItem("moonoceans-reading", on ? "dyslexic" : "base");
+  };
+
+  let saved = "base";
+  try { saved = localStorage.getItem("moonoceans-reading") || "base"; } catch (e) {}
+  apply(saved === "dyslexic", false);
+  btn.addEventListener("click", () => apply(root.dataset.reading !== "dyslexic", true));
+})();
+
+// ---- refresh the pinned version from the GitHub API (best effort) ----
+(async () => {
+  const PIN = "0.2.0";
+  const REPO = "ai-nikolai/MoonOceansAgent";
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`);
+    if (!res.ok) return;                       // offline or rate-limited: keep the pin
+    const v = ((await res.json()).tag_name || "").replace(/^v/, "");
+    if (!v || v === PIN) return;
+
+    const base = `https://github.com/${REPO}/releases/latest/download/`;
     document.querySelectorAll("[data-asset]").forEach((el) => {
-      const tpl = el.getAttribute("data-asset");
-      const name = tpl.replace("{v}", v);
+      const name = el.getAttribute("data-asset").replace("{v}", v);
       el.setAttribute("href", base + name);
       const file = el.querySelector(".file");
       if (file) file.textContent = name;
     });
-    document.querySelectorAll(".ver").forEach((el) => { el.textContent = "v" + v; });
+    document.querySelectorAll(".ver").forEach((el) => (el.textContent = "v" + v));
     const badge = document.getElementById("ver-badge");
-    if (badge) badge.textContent = "SuperAgent v" + v;
-  } catch (e) { /* offline: keep the pinned links */ }
+    if (badge) badge.textContent = "MoonOceans Agent v" + v;
+  } catch (e) { /* keep the pinned links */ }
 })();
+
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 </body>
