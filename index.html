@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MoonOceans Agent — a minimal, local-first desktop app for mini-code</title>
-<meta name="description" content="MoonOceans Agent (formerly SuperAgent) wraps mini-code's headless NDJSON protocol in a quiet, fast interface served from your own machine and shown in a native window — local or over SSH.">
+<title>MoonOceans Agent</title>
+<meta name="description" content="An instrument for the work of the pen. MoonOceans Agent (formerly SuperAgent) — a quiet, local-first desktop app for mini-code.">
 
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/icons/favicon.ico" sizes="32x32">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#071726">
 
 <meta property="og:title" content="MoonOceans Agent">
-<meta property="og:description" content="A minimal, local-first desktop app for mini-code.">
+<meta property="og:description" content="An instrument for the work of the pen.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://moonoceans.com/">
 <meta property="og:image" content="https://moonoceans.com/assets/icons/og-image.png">
@@ -24,11 +24,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
   :root {
-    /* MoonOceans theme — lifted from the app's own palette (docs/THEME.md) */
     --sky-1:      #04101c;
     --sky-2:      #071726;
     --panel:      #0d2334;
@@ -51,6 +50,7 @@
     --text: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", -apple-system,
             BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --arabic: "Amiri", "Noto Naskh Arabic", "Geeza Pro", serif;
 
     --maxw: 1080px;
   }
@@ -63,15 +63,15 @@
     background: var(--sky-2);
     color: var(--ink);
     font-family: var(--text);
-    font-size: 1.0625rem;              /* 17px — comfortable at arm's length */
+    font-size: 1.0625rem;
     line-height: 1.7;
-    letter-spacing: .008em;            /* a touch of air between letters */
+    letter-spacing: .008em;
     word-spacing: .02em;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
   a { color: inherit; }
-  p { text-align: left; }              /* ragged right: easier to track lines */
+  p { text-align: left; }
 
   /* ---------- atmosphere ---------- */
   .sky {
@@ -81,7 +81,7 @@
       radial-gradient(1100px 700px at 50% 118%, rgba(31,110,160,.34), transparent 64%),
       linear-gradient(180deg, #04101c 0%, #071726 48%, #040d17 100%);
   }
-  .sky::after {                        /* the starfield */
+  .sky::after {
     content: ""; position: absolute; inset: 0;
     background-image:
       radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.72) 50%, transparent 51%),
@@ -114,10 +114,7 @@
   .brand img { width: 28px; height: 28px; border-radius: 7px; }
   .brand span { font-family: var(--display); font-size: 1.1rem; letter-spacing: .02em; }
   nav { margin-left: auto; display: flex; align-items: center; gap: 1.5rem; }
-  nav a {
-    text-decoration: none; color: var(--muted); font-size: .9rem;
-    transition: color .18s;
-  }
+  nav a { text-decoration: none; color: var(--muted); font-size: .9rem; transition: color .18s; }
   nav a:hover, nav a:focus-visible { color: var(--ink); }
   .toggle {
     font: inherit; font-size: .82rem; letter-spacing: .04em;
@@ -133,6 +130,20 @@
   }
   @media (max-width: 720px) { nav a { display: none; } nav { gap: .8rem; } }
 
+  /* ---------- the opening ---------- */
+  .opening {
+    font-family: var(--arabic);
+    font-size: 1.5rem; line-height: 2;
+    color: var(--soft); text-align: center;
+    margin: 2.4rem 0 .2rem;
+    opacity: .92;
+  }
+  .opening-en {
+    text-align: center; color: var(--faint);
+    font-size: .8rem; letter-spacing: .08em;
+    margin: 0 auto 0; max-width: 26rem;
+  }
+
   /* ---------- type ---------- */
   .eyebrow {
     font-size: .74rem; letter-spacing: .26em; text-transform: uppercase;
@@ -147,8 +158,7 @@
   }
   h2 { font-size: clamp(1.7rem, 3.2vw, 2.35rem); letter-spacing: -.01em; margin-bottom: .7rem; }
   h3 { font-size: 1rem; font-weight: 700; letter-spacing: .005em; margin: 0; }
-  .lede { color: var(--soft); font-size: 1.09rem; max-width: 40rem; }
-  .lede strong { color: var(--ink); font-weight: 600; }
+  .lede { color: var(--soft); font-size: 1.09rem; max-width: 34rem; }
   .rule {
     height: 1px; border: 0; margin: 0;
     background: linear-gradient(90deg, transparent, rgba(127,201,232,.42) 20%,
@@ -156,7 +166,7 @@
   }
 
   /* ---------- hero ---------- */
-  .hero { position: relative; padding: clamp(3rem, 8vh, 5.5rem) 0 clamp(2rem, 5vh, 3.5rem); }
+  .hero { position: relative; padding: clamp(2.4rem, 6vh, 4rem) 0 clamp(2rem, 5vh, 3.5rem); }
   .hero .wrap {
     display: grid; gap: clamp(2rem, 5vw, 4rem);
     grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
@@ -183,7 +193,6 @@
   .btn.primary:hover { box-shadow: 0 16px 48px rgba(232,112,79,.5); }
   .meta { color: var(--faint); font-size: .84rem; margin-top: 1.15rem; letter-spacing: .01em; }
 
-  /* the plate: the brand mark, large */
   .art { display: flex; justify-content: center; }
   .plate {
     position: relative; width: min(100%, 400px); aspect-ratio: 1;
@@ -192,7 +201,7 @@
                 0 0 90px rgba(232,112,79,.22);
   }
   .plate svg { display: block; width: 100%; height: 100%; }
-  .plate::after {                    /* moon river shimmer over the water */
+  .plate::after {
     content: ""; position: absolute; left: 34%; right: 34%; top: 60%; bottom: 0;
     background: linear-gradient(180deg, rgba(255,184,154,.35), rgba(127,201,232,.18) 55%, transparent);
     filter: blur(6px); opacity: .9;
@@ -205,12 +214,11 @@
   @keyframes rise { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
   @media (prefers-reduced-motion: reduce) { .rise { animation: none } }
 
-  /* ---------- waves at the horizon ---------- */
   .waves { display: block; width: 100%; height: auto; margin-top: -1px; opacity: .85; }
 
   /* ---------- sections ---------- */
   section { padding: clamp(3.2rem, 7vh, 5rem) 0; }
-  .sec-head { margin-bottom: 2.3rem; }
+  .sec-head { margin-bottom: 2.2rem; }
   .sec-head .lede { margin-top: .65rem; }
 
   /* terminal */
@@ -261,21 +269,37 @@
   }
   .also a { color: var(--soft); }
 
-  /* craft */
-  .grid2 { display: grid; gap: 1.9rem 2.6rem; grid-template-columns: repeat(auto-fit, minmax(272px, 1fr)); }
-  .feat .n {
-    font-family: var(--display); font-size: .92rem; color: var(--ember-hi);
-    letter-spacing: .12em; margin-right: .55rem;
+  /* ---------- the three ---------- */
+  .creed {
+    display: grid; gap: 2rem 2.6rem;
+    grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
   }
-  .feat p { margin: .5rem 0 0; color: var(--muted); font-size: .96rem; }
-  .feat code { font-family: var(--mono); font-size: .85em; color: var(--soft); }
+  .creed .term-ar {
+    font-family: var(--arabic); font-size: 1.6rem; color: var(--ember-hi);
+    display: block; line-height: 1.2; margin-bottom: .35rem;
+  }
+  .creed h3 { font-family: var(--display); font-weight: 400; font-size: 1.2rem; }
+  .creed .gloss {
+    display: block; font-size: .74rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--faint); margin: .35rem 0 .7rem;
+  }
+  .creed p { margin: 0; color: var(--muted); }
+
+  /* ---------- closing ---------- */
+  .closing { text-align: center; padding: clamp(2.8rem, 6vh, 4rem) 0 0; }
+  .closing p {
+    text-align: center; font-family: var(--display);
+    font-size: clamp(1.3rem, 2.8vw, 1.7rem); color: var(--soft);
+    max-width: 30rem; margin: 0 auto; line-height: 1.45;
+  }
 
   /* ---------- footer ---------- */
-  footer { padding: 2.6rem 0 3.6rem; color: var(--faint); font-size: .86rem; }
+  footer { padding: 2.8rem 0 3.6rem; color: var(--faint); font-size: .86rem; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: .8rem 1.6rem; align-items: center; }
   footer a { color: var(--muted); text-decoration: none; }
   footer a:hover { color: var(--ink); }
   footer .spacer { margin-left: auto; }
+  footer .close-ar { width: 100%; font-family: var(--arabic); color: var(--faint); font-size: 1rem; }
   .ver { font-family: var(--mono); font-size: .82rem; }
 
   /* ---------- reading mode (dyslexia-friendly) ---------- */
@@ -285,7 +309,8 @@
   html[data-reading="dyslexic"] h3,
   html[data-reading="dyslexic"] .brand span,
   html[data-reading="dyslexic"] .btn,
-  html[data-reading="dyslexic"] .toggle {
+  html[data-reading="dyslexic"] .toggle,
+  html[data-reading="dyslexic"] .closing p {
     font-family: "OpenDyslexic", "Atkinson Hyperlegible Next", var(--text) !important;
   }
   html[data-reading="dyslexic"] body {
@@ -294,7 +319,7 @@
   }
   html[data-reading="dyslexic"] h1 { letter-spacing: .01em; }
   html[data-reading="dyslexic"] h2 { line-height: 1.22; }
-  html[data-reading="dyslexic"] .lede { max-width: 36rem; }
+  html[data-reading="dyslexic"] .lede { max-width: 32rem; }
 
   :focus-visible { outline: 2px solid var(--river); outline-offset: 3px; border-radius: 4px; }
   .skip {
@@ -318,8 +343,8 @@
       <span>MoonOceans</span>
     </a>
     <nav>
-      <a href="#distribution">Distribution</a>
-      <a href="#craft">Craft</a>
+      <a href="#distribution">Download</a>
+      <a href="#niyyah">Niyyah</a>
       <a href="https://github.com/ai-nikolai/MoonOceansAgent">Source</a>
       <button class="toggle" id="readable" type="button" aria-pressed="false"
               title="Switch to a dyslexia-friendly typeface">Aa&nbsp;Readable</button>
@@ -329,22 +354,22 @@
 
 <main id="main">
 
+  <p class="opening" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+  <p class="opening-en">In the name of God, the Most Gracious, the Most Merciful.</p>
+
   <!-- ============ HERO ============ -->
   <div class="hero">
     <div class="wrap">
       <div class="rise">
         <p class="eyebrow">MoonOceans AI</p>
         <h1>MoonOceans&nbsp;Agent</h1>
-        <p class="lede">
-          A minimal, local-first desktop app for mini-code — a quiet, fast
-          interface served from your own machine and shown in a native window,
-          local or over SSH. <strong>Formerly SuperAgent.</strong>
-        </p>
+        <p class="lede">An instrument for the work of the pen.</p>
+        <p class="lede">Nothing leaves the machine you chose.</p>
         <div class="cta">
           <a class="btn primary" href="#distribution">Download&nbsp;· <span class="ver">v0.2.0</span></a>
-          <a class="btn" href="https://github.com/ai-nikolai/MoonOceansAgent">Read the source</a>
+          <a class="btn" href="https://github.com/ai-nikolai/MoonOceansAgent">Source</a>
         </div>
-        <p class="meta">AGPL-3.0 · macOS · Linux · Windows · Python 3.10+</p>
+        <p class="meta">AGPL-3.0 · macOS · Linux · Windows · formerly SuperAgent</p>
       </div>
 
       <div class="art rise" style="animation-delay:.12s">
@@ -396,13 +421,9 @@
   <section id="distribution">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">The distribution</p>
-        <h2>Take MoonOceans Agent home</h2>
-        <p class="lede">
-          One command installs the standalone build on macOS or Linux; Windows
-          has its own one-liner. Prefer a desktop bundle? Take the installer for
-          your platform.
-        </p>
+        <p class="eyebrow">Distribution</p>
+        <h2>Take it.</h2>
+        <p class="lede">One command, or one file. No account. No sign-in.</p>
       </div>
 
       <div class="term">
@@ -424,53 +445,53 @@
         <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/MoonOceans-0.2.0-macos-arm64.dmg" data-asset="MoonOceans-{v}-macos-arm64.dmg">
           <span class="os">macOS · Apple silicon</span>
           <span class="file">MoonOceans-0.2.0-macos-arm64.dmg<span class="arrow">↓</span></span>
-          <span class="size">10.5 MB · desktop bundle</span>
+          <span class="size">10.5 MB</span>
         </a>
         <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/MoonOceans-0.2.0-macos-universal.dmg" data-asset="MoonOceans-{v}-macos-universal.dmg">
           <span class="os">macOS · Universal</span>
           <span class="file">MoonOceans-0.2.0-macos-universal.dmg<span class="arrow">↓</span></span>
-          <span class="size">16.4 MB · Intel + Apple silicon</span>
+          <span class="size">16.4 MB</span>
         </a>
         <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/MoonOceans-0.2.0-linux-x86_64.deb" data-asset="MoonOceans-{v}-linux-x86_64.deb">
           <span class="os">Linux · x86_64</span>
           <span class="file">MoonOceans-0.2.0-linux-x86_64.deb<span class="arrow">↓</span></span>
-          <span class="size">24.9 MB · also .tar.gz</span>
+          <span class="size">24.9 MB</span>
         </a>
         <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/MoonOceans-0.2.0-windows-x64.zip" data-asset="MoonOceans-{v}-windows-x64.zip">
           <span class="os">Windows · x64</span>
           <span class="file">MoonOceans-0.2.0-windows-x64.zip<span class="arrow">↓</span></span>
-          <span class="size">10.9 MB · desktop bundle</span>
+          <span class="size">10.9 MB</span>
         </a>
         <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/moonoceans-macos-arm64">
           <span class="os">Standalone · macOS arm64</span>
           <span class="file">moonoceans-macos-arm64<span class="arrow">↓</span></span>
-          <span class="size">10.1 MB · single file, no Python</span>
+          <span class="size">10.1 MB · no Python</span>
         </a>
         <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/moonoceans-linux-x86_64">
           <span class="os">Standalone · Linux</span>
           <span class="file">moonoceans-linux-x86_64<span class="arrow">↓</span></span>
-          <span class="size">25.2 MB · single file, no Python</span>
+          <span class="size">25.2 MB · no Python</span>
         </a>
         <a class="card" href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/moonoceans-windows-x64.exe">
           <span class="os">Standalone · Windows</span>
           <span class="file">moonoceans-windows-x64.exe<span class="arrow">↓</span></span>
-          <span class="size">11.1 MB · single file, no Python</span>
+          <span class="size">11.1 MB · no Python</span>
         </a>
         <a class="card" href="https://pypi.org/project/moonoceans/">
           <span class="os">Python · 3.10+</span>
           <span class="file">pipx install moonoceans<span class="arrow">↗</span></span>
-          <span class="size">PyPI · pinned mini-code runtime</span>
+          <span class="size">PyPI</span>
         </a>
       </div>
 
       <p class="also">
-        Every build is published on
-        <a href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest">GitHub Releases</a>
+        Builds are kept on
+        <a href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest">GitHub Releases</a>,
         with a
         <a href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
-        manifest. The installer scripts are mirrored at
+        to check what you took. The scripts are mirrored at
         <a href="/install.sh"><code>/install.sh</code></a> and
-        <a href="/install.ps1"><code>/install.ps1</code></a>; the command they
+        <a href="/install.ps1"><code>/install.ps1</code></a>. The command they
         install is <code>moonoceans</code>.
       </p>
     </div>
@@ -478,47 +499,36 @@
 
   <hr class="rule">
 
-  <!-- ============ CRAFT ============ -->
-  <section id="craft">
+  <!-- ============ NIYYAH ============ -->
+  <section id="niyyah">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">The craft</p>
-        <h2>Quiet software, by design</h2>
+        <p class="eyebrow">Niyyah</p>
+        <h2>Intention</h2>
+        <p class="lede">Three things we hold to.</p>
       </div>
 
-      <div class="grid2">
+      <div class="creed">
         <div class="feat">
-          <h3><span class="n">01</span> Local and remote hosts</h3>
-          <p>Every conversation is a mini-code process speaking the same JSON
-             protocol over a local pipe or <code>ssh -T</code>. Sessions, tools,
-             permissions and files live on the host that owns the project.</p>
+          <span class="term-ar" lang="ar" dir="rtl">النيّة</span>
+          <h3>Niyyah</h3>
+          <span class="gloss">Intention</span>
+          <p>The tool should disappear, so the work remains. No audience, no
+             telemetry, no noise.</p>
         </div>
         <div class="feat">
-          <h3><span class="n">02</span> A native window</h3>
-          <p>On macOS MoonOceans compiles a tiny cached <code>WKWebView</code>
-             shell with the system Swift toolchain — no browser tab, no Chromium
-             download.</p>
+          <span class="term-ar" lang="ar" dir="rtl">الأمانة</span>
+          <h3>Amanah</h3>
+          <span class="gloss">A trust</span>
+          <p>Sessions, keys and files stay on the machine you chose. What you
+             write is yours to carry.</p>
         </div>
         <div class="feat">
-          <h3><span class="n">03</span> Every session setting</h3>
-          <p>Models, generation limits, plan strategy, compaction, tool and
-             permission flags — each with a plain-language explanation, applied
-             safely at the next turn boundary.</p>
-        </div>
-        <div class="feat">
-          <h3><span class="n">04</span> In-app updates</h3>
-          <p>Pip installs update from PyPI; standalone builds check GitHub
-             Releases, verify the checksum, replace themselves and reload.</p>
-        </div>
-        <div class="feat">
-          <h3><span class="n">05</span> Minimal dependencies</h3>
-          <p>A stdlib HTTP/SSE server and a vanilla HTML/CSS/JS interface. No
-             build step, no framework, no telemetry.</p>
-        </div>
-        <div class="feat">
-          <h3><span class="n">06</span> Three themes, one moon</h3>
-          <p>Solar Light, Solar Night and MoonOceans — night-ocean blues with
-             the red crescent as accent and the moon river as the link colour.</p>
+          <span class="term-ar" lang="ar" dir="rtl">الرِّفق</span>
+          <h3>Rifq</h3>
+          <span class="gloss">Gentleness</span>
+          <p>Slow where it should be slow. Silent where it should be silent.
+             A long work is honoured, not hurried.</p>
         </div>
       </div>
     </div>
@@ -526,15 +536,24 @@
 
   <hr class="rule">
 
+  <!-- ============ HILAL ============ -->
+  <div class="closing">
+    <div class="wrap">
+      <p>Hilal — the crescent that begins the month.<br>
+         A red moon over night water, and the river it leaves.</p>
+    </div>
+  </div>
+
 </main>
 
 <footer>
   <div class="wrap">
     <span>© <span id="year">2026</span> MoonOceans AI</span>
     <a href="https://github.com/moonoceans-ai">github.com/moonoceans-ai</a>
-    <a href="https://github.com/ai-nikolai/MoonOceansAgent">MoonOceans Agent source</a>
+    <a href="https://github.com/ai-nikolai/MoonOceansAgent">Source</a>
     <span class="spacer"></span>
     <span class="ver" id="ver-badge">MoonOceans Agent v0.2.0</span>
+    <span class="close-ar" lang="ar" dir="rtl">وَاللَّهُ أَعْلَم</span>
   </div>
 </footer>
 
@@ -573,7 +592,7 @@
   const REPO = "ai-nikolai/MoonOceansAgent";
   try {
     const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`);
-    if (!res.ok) return;                       // offline or rate-limited: keep the pin
+    if (!res.ok) return;
     const v = ((await res.json()).tag_name || "").replace(/^v/, "");
     if (!v || v === PIN) return;
 
