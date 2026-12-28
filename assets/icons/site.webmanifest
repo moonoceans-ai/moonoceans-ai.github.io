@@ -1,0 +1,27 @@
+{
+  "name": "SuperAgent",
+  "short_name": "SuperAgent",
+  "description": "A minimal, local-first desktop app for mini-code.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#140c0b",
+  "theme_color": "#e04a2c",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

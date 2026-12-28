@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuperAgent — a minimal, local-first desktop app for mini-code</title>
+<meta name="description" content="SuperAgent wraps mini-code's headless NDJSON protocol in a quiet, fast web UI served from your own machine and shown in a native window.">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/assets/icons/site.webmanifest">
+<meta name="theme-color" content="#e04a2c">
+
+<meta property="og:title" content="SuperAgent">
+<meta property="og:description" content="A minimal, local-first desktop app for mini-code.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/assets/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+  :root {
+    --bg: #140c0b;
+    --panel: #1c1210;
+    --border: #2d1b17;
+    --text: #f4e8e2;
+    --soft: #dcc6bd;
+    --muted: #aa9187;
+    --accent: #e8704f;
+    --accent-hover: #f58c6b;
+    --sun: #ffc844;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.2rem;
+    padding: 3rem 1.5rem;
+    background: radial-gradient(120% 90% at 50% 0%, #1c1210 0%, var(--bg) 60%);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    text-align: center;
+  }
+  .mark { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 12px 40px rgba(232,112,79,.28); }
+  h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -.02em; }
+  p.tagline { margin: 0; max-width: 34rem; color: var(--soft); font-size: 1.0625rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+  a.btn {
+    display: inline-block; padding: .7rem 1.15rem; border-radius: 10px;
+    text-decoration: none; font-weight: 600; font-size: .95rem;
+    border: 1px solid var(--border); color: var(--text); background: var(--panel);
+    transition: border-color .15s, background .15s, color .15s;
+  }
+  a.btn:hover { border-color: var(--accent); color: #fff; }
+  a.btn.primary { background: var(--accent); border-color: var(--accent); color: #1b0c09; }
+  a.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  footer { color: var(--muted); font-size: .8125rem; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+  <img class="mark" src="/assets/icons/icon-512.png" alt="SuperAgent crescent logo" width="88" height="88">
+
+  <h1>SuperAgent</h1>
+
+  <p class="tagline">
+    A minimal, local-first desktop app for mini-code. A quiet, fast UI served
+    from your own machine and shown in a native window — local or over SSH.
+  </p>
+
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/ai-nikolai/SuperAgent/releases/latest">Download</a>
+    <a class="btn" href="https://github.com/ai-nikolai/SuperAgent">Source on GitHub</a>
+    <a class="btn" href="https://pypi.org/project/superagent-desktop/">PyPI</a>
+  </div>
+
+  <footer>
+    Built by <a href="https://github.com/moonoceans-ai">MoonOceans AI</a>
+  </footer>
+</body>
+</html>
