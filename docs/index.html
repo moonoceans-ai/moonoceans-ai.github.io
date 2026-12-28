@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs — MoonOceans Agent</title>
+<meta name="description" content="How to install, run and configure MoonOceans Agent: local and SSH hosts, model providers, session settings, updates and troubleshooting.">
+
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/assets/icons/site.webmanifest">
+<meta name="theme-color" content="#071726">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="sky" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/icons/icon-192.png" alt="" width="28" height="28">
+      <span>MoonOceans</span>
+    </a>
+    <nav>
+      <a href="/#distribution">Download</a>
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/contact/">Contact</a>
+      <a href="https://github.com/ai-nikolai/MoonOceansAgent">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Documentation</p>
+      <h1>Docs</h1>
+      <p class="lede">Install it, point it at a project, and run. Everything below is
+         taken from the project README.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="doc">
+
+        <nav class="toc" aria-label="On this page">
+          <a href="#install">Install</a>
+          <a href="#first-run">First run</a>
+          <a href="#hosts">Hosts and SSH</a>
+          <a href="#providers">Model providers</a>
+          <a href="#settings">Settings</a>
+          <a href="#updating">Updating</a>
+          <a href="#trouble">Troubleshooting</a>
+          <a href="#license">License</a>
+        </nav>
+
+        <div class="doc-body">
+
+          <h2 id="install">Install</h2>
+          <p>One command installs the standalone build — no Python required.</p>
+
+          <div class="cmds">
+            <div class="cmd">
+              <span class="plat">macOS</span>
+              <code>curl -fsSL https://moonoceans.com/install.sh | sh</code>
+              <button class="copy" type="button" data-copy="curl -fsSL https://moonoceans.com/install.sh | sh">Copy</button>
+            </div>
+            <div class="cmd">
+              <span class="plat">Linux</span>
+              <code>curl -fsSL https://moonoceans.com/install.sh | sh</code>
+              <button class="copy" type="button" data-copy="curl -fsSL https://moonoceans.com/install.sh | sh">Copy</button>
+            </div>
+            <div class="cmd">
+              <span class="plat">Windows</span>
+              <code>irm https://moonoceans.com/install.ps1 | iex</code>
+              <button class="copy" type="button" data-copy="irm https://moonoceans.com/install.ps1 | iex">Copy</button>
+            </div>
+            <div class="cmd">
+              <span class="plat">Python</span>
+              <code>pipx install moonoceans</code>
+              <button class="copy" type="button" data-copy="pipx install moonoceans">Copy</button>
+            </div>
+          </div>
+
+          <p>Options for the shell installer:</p>
+          <ul>
+            <li><code>--version 0.2.2</code> — install a specific release instead of the latest.</li>
+            <li><code>--dir /your/bin</code> — install somewhere other than <code>~/.local/bin</code>.</li>
+            <li>Same two knobs as environment variables: <code>MOONOCEANS_VERSION</code>, <code>MOONOCEANS_INSTALL_DIR</code>.</li>
+            <li>On Windows the default directory is <code>%LOCALAPPDATA%\Programs\MoonOceans</code>.</li>
+          </ul>
+          <p>The installer adds the binary to <code>~/.local/bin</code> (or your chosen
+             directory) and tells you if that path is not on your <code>PATH</code> yet.</p>
+
+          <h2 id="first-run">First run</h2>
+          <p>Run <code>moonoceans</code>. A native window opens with a new session; the
+             server is bound to a random free port on your machine.</p>
+          <ul>
+            <li><code>moonoceans --server-only</code> — serve without opening a window; prints the URL with its access token.</li>
+            <li><code>moonoceans --port 8765</code> — use a fixed port.</li>
+            <li><code>moonoceans --shell chromium</code> — pick the window backend: <code>auto</code>, <code>webkit</code>, <code>pywebview</code>, <code>chromium</code>, <code>browser</code>, <code>none</code>.</li>
+            <li><code>moonoceans --version</code> — print the version.</li>
+          </ul>
+
+          <h2 id="hosts">Hosts and SSH</h2>
+          <p>A session runs either on this machine or on a remote host. Add a host in the
+             Hosts panel:</p>
+          <ul>
+            <li><strong>Target</strong> — <code>user@host</code>, or an alias from your <code>~/.ssh/config</code>.</li>
+            <li><strong>Port, identity file and extra options</strong> — for example <code>-o ProxyJump=bastion</code>.</li>
+            <li><strong>Password or key passphrase</strong> — optional. Stored locally in
+                <code>~/.config/moonoceans/config.json</code> (mode 0600) and handed to
+                <code>ssh</code> through an askpass helper. It is never sent to the browser.</li>
+          </ul>
+          <p>Conversations use the same mini-code protocol either way: a local pipe for
+             local sessions, <code>ssh -T</code> for remote ones. Sessions, tools, permissions
+             and files stay on the host that owns the project. If a local process crashes or
+             an SSH connection drops, the session restarts with <code>--restore-session</code>
+             and the transcript comes back.</p>
+          <p>mini-code must exist on a remote host. The <strong>Install mini-code</strong>
+             button in the app can upload it.</p>
+
+          <h2 id="providers">Model providers</h2>
+          <p>Save any number of OpenAI-compatible endpoints — a name, a base URL, a model
+             and an API key — and pick one per session. One is the default for new
+             sessions.</p>
+          <ul>
+            <li>Keys are written to <code>~/.config/moonoceans/config.json</code> with mode 0600.</li>
+            <li>Keys are never returned to the browser; the page only ever sees a marker.</li>
+            <li>Switching provider inside a session, or editing the model and URL in Session
+                settings, makes that provider the new default.</li>
+          </ul>
+
+          <h2 id="settings">Settings</h2>
+          <p>Session settings collect every mini-code flag in one menu, each with a
+             plain-language description: model and connection, generation limits, plan
+             strategy, verification and nudges, compaction, tool and permission flags,
+             runtime recovery, todo tracking and scratchpad, and display mode.</p>
+          <ul>
+            <li><strong>Display mode</strong> — <code>normal</code>, <code>verbose</code>, or <code>collapsed</code>
+                (tool cards hidden, one live line of progress).</li>
+            <li><strong>Themes</strong> — System, Light, Solar Night, MoonOceans.</li>
+            <li>Saving while a turn is running pauses mini-code at the next safe boundary,
+                applies the change and resumes.</li>
+          </ul>
+          <p>Preferences, hosts and providers live in <code>~/.config/moonoceans/config.json</code>.</p>
+
+          <h2 id="updating">Updating</h2>
+          <p>The <strong>Update</strong> button in the sidebar footer checks for a newer
+             version and installs it in place.</p>
+          <ul>
+            <li><strong>Pip installs</strong> update from PyPI.</li>
+            <li><strong>Standalone builds</strong> download the matching release asset, verify it against
+                <code>SHA256SUMS.txt</code>, replace themselves and reload the window.</li>
+            <li>To pin a version by hand: <code>curl … | sh -s -- --version 0.2.2</code>.</li>
+          </ul>
+
+          <h2 id="trouble">Troubleshooting</h2>
+          <ul>
+            <li><strong><code>moonoceans: command not found</code></strong> — the install directory is
+                not on your <code>PATH</code>. Add <code>export PATH="$HOME/.local/bin:$PATH"</code> to your shell profile.</li>
+            <li><strong>No native window on macOS</strong> — building the window shell needs the Swift toolchain
+                (<code>xcode-select --install</code>). Without it, the app falls back to
+                pywebview, a Chromium app window, or your browser.</li>
+            <li><strong>pipx install fails</strong> — the pip path needs Python 3.10 or newer. The
+                standalone builds do not need Python at all.</li>
+            <li><strong>A remote host will not start</strong> — check that mini-code is installed there, and
+                that <code>ssh user@host true</code> succeeds from a terminal.</li>
+          </ul>
+
+          <h2 id="license">License</h2>
+          <p>MoonOceans Agent is free software under the
+             <a href="https://github.com/ai-nikolai/MoonOceansAgent/blob/main/LICENSE">AGPL-3.0</a>.
+             Source and releases live at
+             <a href="https://github.com/ai-nikolai/MoonOceansAgent">ai-nikolai/MoonOceansAgent</a>.</p>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> MoonOceans AI</span>
+    <a href="/docs/">Docs</a>
+    <a href="/contact/">Contact</a>
+    <a href="https://github.com/moonoceans-ai">github.com/moonoceans-ai</a>
+    <span class="spacer"></span>
+    <span class="ver">MoonOceans Agent</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll(".copy").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const text = btn.getAttribute("data-copy");
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e2) {}
+      ta.remove();
+    }
+    btn.textContent = "Copied"; btn.classList.add("done");
+    setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1500);
+  });
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

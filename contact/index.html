@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — MoonOceans Agent</title>
+<meta name="description" content="Send a message to MoonOceans AI about MoonOceans Agent.">
+
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/assets/icons/site.webmanifest">
+<meta name="theme-color" content="#071726">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="sky" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/icons/icon-192.png" alt="" width="28" height="28">
+      <span>MoonOceans</span>
+    </a>
+    <nav>
+      <a href="/#distribution">Download</a>
+      <a href="/docs/">Docs</a>
+      <a href="/contact/" aria-current="page">Contact</a>
+      <a href="https://github.com/ai-nikolai/MoonOceansAgent">Source</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>Send a message</h1>
+      <p class="lede">Questions, bugs, ideas — anything. One reply, from a person.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+
+      <!--
+        The form posts to a form relay (Formspree), so no email address is
+        written anywhere in this page. Replace YOUR_FORM_ID with the id of your
+        form; until then the page says it is not connected yet.
+      -->
+      <form class="form" id="contact-form" method="post" action="https://formspree.io/f/YOUR_FORM_ID">
+        <div class="field">
+          <label for="name">Name <span style="color:var(--faint)">(optional)</span></label>
+          <input type="text" id="name" name="name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required autocomplete="email"
+                 placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+
+        <!-- honeypot: real people never fill this in -->
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"
+               style="position:absolute;left:-9999px;width:1px;height:1px" aria-hidden="true">
+
+        <button class="btn primary" type="submit">Send</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="also">
+        Prefer the open way? Open an issue on
+        <a href="https://github.com/ai-nikolai/MoonOceansAgent/issues">GitHub</a> —
+        bugs and feature requests are better tracked there anyway.
+      </p>
+
+      <p class="also">
+        No email address is published on this page: the form is relayed by a form
+        service, so the address never appears in the page source or in the repo.
+      </p>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> MoonOceans AI</span>
+    <a href="/docs/">Docs</a>
+    <a href="/contact/">Contact</a>
+    <a href="https://github.com/moonoceans-ai">github.com/moonoceans-ai</a>
+    <span class="spacer"></span>
+    <span class="ver">MoonOceans Agent</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const form = document.getElementById("contact-form");
+  const status = document.getElementById("status");
+  const action = form.getAttribute("action") || "";
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (action.includes("YOUR_FORM_ID")) {
+      status.textContent = "This form is not connected yet — please use the GitHub issues link below for now.";
+      status.classList.add("err");
+      return;
+    }
+    status.classList.remove("err");
+    status.textContent = "Sending…";
+    try {
+      const res = await fetch(action, {
+        method: "POST", body: new FormData(form), headers: { Accept: "application/json" },
+      });
+      if (res.ok) {
+        form.reset();
+        status.textContent = "Thank you — your message was sent.";
+      } else {
+        status.textContent = "Something went wrong. Please try again, or open an issue on GitHub.";
+        status.classList.add("err");
+      }
+    } catch (err) {
+      status.textContent = "Network error. Please try again, or open an issue on GitHub.";
+      status.classList.add("err");
+    }
+  });
+})();
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
