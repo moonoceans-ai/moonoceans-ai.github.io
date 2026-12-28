@@ -45,6 +45,7 @@
     --moon-1:     #ff8a63;
     --moon-2:     #b3372a;
     --river:      #7fc9e8;
+    --rose:       #f3a68c;
 
     --display: "Fraunces", "Iowan Old Style", Georgia, ui-serif, serif;
     --text: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", -apple-system,
@@ -146,8 +147,8 @@
   .lede { color: var(--soft); font-size: 1.09rem; max-width: 34rem; }
   .rule {
     height: 1px; border: 0; margin: 0;
-    background: linear-gradient(90deg, transparent, rgba(127,201,232,.42) 20%,
-                rgba(232,112,79,.5) 58%, transparent 94%);
+    background: linear-gradient(90deg, transparent, rgba(127,201,232,.40) 18%,
+                rgba(243,166,140,.52) 52%, rgba(232,112,79,.46) 72%, transparent 94%);
   }
 
   /* ---------- hero ---------- */
@@ -273,6 +274,11 @@
     max-width: 30rem; margin: 0 auto; line-height: 1.45;
   }
 
+  .closing .welcome {
+    font-family: var(--text); font-size: 1rem;
+    color: var(--rose); opacity: .92; margin-top: 1.3rem;
+  }
+
   /* ---------- footer ---------- */
   footer { padding: 2.8rem 0 3.6rem; color: var(--faint); font-size: .86rem; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: .8rem 1.6rem; align-items: center; }
@@ -339,11 +345,12 @@
       <div class="rise">
         <p class="eyebrow">MoonOceans AI</p>
         <h1>MoonOceans&nbsp;Agent</h1>
-        <p class="lede">An instrument for the work of the pen.</p>
-        <p class="lede">Nothing leaves the machine you chose.</p>
+        <p class="lede">A quiet companion for the work of the pen.</p>
+        <p class="lede">Gentle with your attention — everything you write stays
+           with you, on the machine you chose.</p>
         <div class="cta">
           <a class="btn primary" href="#distribution">Download&nbsp;· <span class="ver">v0.2.0</span></a>
-          <a class="btn" href="https://github.com/ai-nikolai/MoonOceansAgent">Source</a>
+          <a class="btn" href="https://github.com/ai-nikolai/MoonOceansAgent">Read the source</a>
         </div>
         <p class="meta">AGPL-3.0 · macOS · Linux · Windows · formerly SuperAgent</p>
       </div>
@@ -398,8 +405,8 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Distribution</p>
-        <h2>Take it.</h2>
-        <p class="lede">One command, or one file. No account. No sign-in.</p>
+        <h2>It’s yours to take.</h2>
+        <p class="lede">One command, or one file — no account, no sign-in. Come in.</p>
       </div>
 
       <div class="term">
@@ -461,14 +468,14 @@
       </div>
 
       <p class="also">
-        Builds are kept on
+        Every build lives on
         <a href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest">GitHub Releases</a>,
         with a
         <a href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
-        to check what you took. The scripts are mirrored at
+        so you can check what you took. The scripts are kept here too —
         <a href="/install.sh"><code>/install.sh</code></a> and
-        <a href="/install.ps1"><code>/install.ps1</code></a>. The command they
-        install is <code>moonoceans</code>.
+        <a href="/install.ps1"><code>/install.ps1</code></a> — and they install a
+        command called <code>moonoceans</code>.
       </p>
     </div>
   </section>
@@ -480,24 +487,24 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Intention</p>
-        <h2>Three things we hold to</h2>
+        <h2>Three things we hold close</h2>
       </div>
 
       <div class="creed">
         <div class="feat">
           <h3>Intention</h3>
-          <p>The tool should disappear, so the work remains. No audience, no
-             telemetry, no noise.</p>
+          <p>We hope the tool fades into your day, so the work itself stays in
+             view. No audience, no telemetry, no noise.</p>
         </div>
         <div class="feat">
-          <h3>A trust</h3>
-          <p>Sessions, keys and files stay on the machine you chose. What you
-             write is yours to carry.</p>
+          <h3>Trust</h3>
+          <p>Your sessions, keys and files stay on the machine you chose. What
+             you write is yours — always.</p>
         </div>
         <div class="feat">
           <h3>Gentleness</h3>
-          <p>Slow where it should be slow. Silent where it should be silent.
-             A long work is honoured, not hurried.</p>
+          <p>Slow where it should be slow. Quiet where it should be quiet.
+             Long work is held here, not hurried.</p>
         </div>
       </div>
     </div>
@@ -510,6 +517,7 @@
     <div class="wrap">
       <p>The crescent that begins the month.<br>
          A red moon over night water, and the river it leaves.</p>
+      <p class="welcome">You are welcome here — at any hour, in any tongue.</p>
     </div>
   </div>
 
