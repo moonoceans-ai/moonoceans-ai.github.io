@@ -138,8 +138,11 @@
   }
   h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.06; margin: 0; }
   h1 {
-    font-size: clamp(2.5rem, 7vw, 4.35rem);
+    font-size: clamp(2.05rem, 8vw, 4.35rem);
     letter-spacing: -.015em;
+    line-height: 1.16;                 /* room for the descender of "Agent" */
+    padding-bottom: .1em;              /* ...so the gradient box covers it */
+    overflow-wrap: break-word;
     background: linear-gradient(96deg, #ffffff 8%, var(--river) 46%, var(--ember-hi) 92%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
@@ -343,7 +346,7 @@
     <div class="wrap">
       <div class="rise">
         <p class="eyebrow">MoonOceans AI</p>
-        <h1>MoonOceans&nbsp;Agent</h1>
+        <h1>MoonOceans Agent</h1>
         <p class="lede">A desktop app for mini-code. It runs the coding agent on
            your own machine or over SSH, and shows the session in a native window.</p>
         <p class="lede">Sessions, keys and files stay on that machine.</p>
