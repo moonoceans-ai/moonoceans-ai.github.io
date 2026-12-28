@@ -177,7 +177,7 @@
     status.classList.remove("err");
 
     if (what === "business") {
-      const subjectLine = subject || "Business enquiry — MoonOceans";
+      const subjectLine = "[MoonOceans-Business] " + (subject || "Business enquiry");
       const body = message + (email ? `\n\nReply to: ${email}` : "");
       const href = `mailto:${decodeAddress()}`
         + `?subject=${encodeURIComponent(subjectLine)}`
