@@ -18,7 +18,7 @@
     --river:      #7fc9e8;
     --rose:       #f3a68c;
 
-    --font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font: "Spectral", "Iowan Old Style", Georgia, ui-serif, serif;
     --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
     --maxw: 1080px;
@@ -33,7 +33,7 @@
     color: var(--ink);
     font-family: var(--font);
     font-size: 1.0625rem;
-    line-height: 1.7;
+    line-height: 1.72;
     letter-spacing: .008em;
     word-spacing: .02em;
     -webkit-font-smoothing: antialiased;
@@ -101,17 +101,17 @@
     font-size: .74rem; letter-spacing: .26em; text-transform: uppercase;
     color: var(--river); margin: 0 0 1.1rem;
   }
-  h1, h2 { font-family: var(--font); font-weight: 400; letter-spacing: -.02em; line-height: 1.06; margin: 0; }
+  h1, h2 { font-family: var(--font); font-weight: 300; letter-spacing: -.012em; line-height: 1.08; margin: 0; }
   h1 {
-    font-size: clamp(2.05rem, 8vw, 4.35rem);
-    letter-spacing: -.025em;
-    line-height: 1.16;                 /* room for the descender of "Agent" */
+    font-size: clamp(2.15rem, 8vw, 4.6rem);
+    letter-spacing: -.015em;
+    line-height: 1.14;                 /* room for the descender of "Agent" */
     padding-bottom: .1em;              /* ...so the gradient box covers it */
     overflow-wrap: break-word;
     background: linear-gradient(96deg, #ffffff 8%, var(--river) 46%, var(--ember-hi) 92%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  h2 { font-size: clamp(1.7rem, 3.2vw, 2.35rem); letter-spacing: -.01em; margin-bottom: .7rem; }
+  h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); letter-spacing: -.01em; margin-bottom: .7rem; }
   h3 { font-size: 1rem; font-weight: 700; letter-spacing: .005em; margin: 0; }
   .lede { color: var(--soft); font-size: 1.09rem; max-width: 34rem; }
   .rule {
@@ -148,7 +148,12 @@
   .btn.primary:hover { box-shadow: 0 16px 48px rgba(232,112,79,.5); }
   .meta { color: var(--faint); font-size: .84rem; margin-top: 1.15rem; letter-spacing: .01em; }
 
-  .art { display: flex; justify-content: center; }
+  .art { position: relative; display: flex; justify-content: center; }
+  .art::before {                       /* halo behind the mark */
+    content: ""; position: absolute; inset: -8% -4%; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(232,112,79,.22), rgba(127,201,232,.10) 55%, transparent 78%);
+    filter: blur(22px);
+  }
   .art .logo {
     display: block; width: min(100%, 400px); height: auto;
     filter: drop-shadow(0 26px 58px rgba(0,0,0,.55))
@@ -224,10 +229,11 @@
     grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
   }
   .creed h3 {
-    font-family: var(--font); font-weight: 500; font-size: 1.15rem;
+    font-family: var(--font); font-weight: 500; font-size: 1.22rem;
     color: var(--ember-hi); margin-bottom: .5rem;
   }
   .creed p { margin: 0; color: var(--muted); }
+  .creed .ico { display: block; width: 24px; height: 24px; margin-bottom: .7rem; color: var(--river); }
   .creed code {
     font-family: var(--mono); font-size: .84em; color: var(--soft);
     background: rgba(127,201,232,.08); padding: .05em .35em; border-radius: 5px;
