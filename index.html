@@ -260,6 +260,10 @@
     color: var(--ember-hi); margin-bottom: .5rem;
   }
   .creed p { margin: 0; color: var(--muted); }
+  .creed code {
+    font-family: var(--mono); font-size: .84em; color: var(--soft);
+    background: rgba(127,201,232,.08); padding: .05em .35em; border-radius: 5px;
+  }
 
   /* ---------- closing ---------- */
   .closing { text-align: center; padding: clamp(2.8rem, 6vh, 4rem) 0 0; }
@@ -324,7 +328,7 @@
     </a>
     <nav>
       <a href="#distribution">Download</a>
-      <a href="#intention">Intention</a>
+      <a href="#how">How it works</a>
       <a href="https://github.com/ai-nikolai/MoonOceansAgent">Source</a>
       <button class="toggle" id="readable" type="button" aria-pressed="false"
               title="Switch to a dyslexia-friendly typeface">Aa&nbsp;Readable</button>
@@ -340,13 +344,14 @@
       <div class="rise">
         <p class="eyebrow">MoonOceans AI</p>
         <h1>MoonOceans&nbsp;Agent</h1>
-        <p class="lede">A quiet companion for the work of the pen.</p>
-        <p class="lede">Everything you write stays with you, on the machine you chose.</p>
+        <p class="lede">A desktop app for mini-code. It runs the coding agent on
+           your own machine or over SSH, and shows the session in a native window.</p>
+        <p class="lede">Sessions, keys and files stay on that machine.</p>
         <div class="cta">
           <a class="btn primary" href="#distribution">Download&nbsp;· <span class="ver">v0.2.1</span></a>
           <a class="btn" href="https://github.com/ai-nikolai/MoonOceansAgent">Read the source</a>
         </div>
-        <p class="meta">AGPL-3.0 · macOS · Linux · Windows · formerly SuperAgent</p>
+        <p class="meta">AGPL-3.0 · macOS · Linux · Windows · Python 3.10+ · formerly SuperAgent</p>
       </div>
 
       <div class="art rise" style="animation-delay:.12s">
@@ -366,8 +371,9 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Distribution</p>
-        <h2>It’s yours.</h2>
-        <p class="lede">One command, or one file — no account, no sign-in. Come in.</p>
+        <h2>Download</h2>
+        <p class="lede">One command installs the standalone app on macOS or Linux.
+           Desktop bundles for macOS, Linux and Windows are below. No account needed.</p>
       </div>
 
       <div class="term">
@@ -444,28 +450,47 @@
   <hr class="rule">
 
   <!-- ============ NIYYAH ============ -->
-  <section id="intention">
+  <section id="how">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Intention</p>
-        <h2>Three things we hold close</h2>
+        <p class="eyebrow">How it works</p>
+        <h2>What it does</h2>
       </div>
 
       <div class="creed">
         <div class="feat">
-          <h3>Intention</h3>
-          <p>We hope the tool fades into your day, so the work itself stays in
-             view. No audience, no telemetry, no noise.</p>
+          <h3>Local and remote sessions</h3>
+          <p>Each session is a mini-code process. Locally it talks over a pipe; on
+             a remote host it uses <code>ssh -T</code>. Sessions, tools, permissions
+             and files stay on the host that owns the project.</p>
         </div>
         <div class="feat">
-          <h3>Trust</h3>
-          <p>Your sessions, keys and files stay on the machine you chose. What
-             you write is yours — always.</p>
+          <h3>A native window</h3>
+          <p>On macOS it builds a small <code>WKWebView</code> shell with the Swift
+             toolchain already on your system. Elsewhere it can use pywebview, or a
+             Chromium app window.</p>
         </div>
         <div class="feat">
-          <h3>Gentleness</h3>
-          <p>Slow where it should be slow. Quiet where it should be quiet.
-             Long work is held here, not hurried.</p>
+          <h3>Keys stay on your machine</h3>
+          <p>Model provider keys are saved in a config file with mode 0600. SSH
+             passwords and passphrases are handed to <code>ssh</code> by an askpass
+             helper and are never sent to the browser.</p>
+        </div>
+        <div class="feat">
+          <h3>Every setting in one place</h3>
+          <p>Model, generation limits, plan strategy, compaction, permissions and
+             display mode — each with a plain-language description. Changes apply at
+             the next turn boundary.</p>
+        </div>
+        <div class="feat">
+          <h3>Reconnect and restore</h3>
+          <p>If a local process crashes or an SSH connection drops, it restarts with
+             <code>--restore-session</code> and the transcript comes back.</p>
+        </div>
+        <div class="feat">
+          <h3>Updates in place</h3>
+          <p>Pip installs update from PyPI. Standalone builds download the release,
+             check <code>SHA256SUMS.txt</code>, replace themselves and restart.</p>
         </div>
       </div>
     </div>
@@ -476,9 +501,8 @@
   <!-- ============ HILAL ============ -->
   <div class="closing">
     <div class="wrap">
-      <p>The crescent that begins the month.<br>
-         A red moon over night water, and the river it leaves.</p>
-      <p class="welcome">You are welcome here — at any hour, in any tongue.</p>
+      <p>Open source under the AGPL-3.0.<br>Formerly known as SuperAgent.</p>
+      <p class="welcome">Free to use, by anyone.</p>
     </div>
   </div>
 
