@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact — MoonOceans Agent</title>
-<meta name="description" content="How to reach the MoonOceans Agent project: open an issue on GitHub, or send a private report.">
+<meta name="description" content="Report a bug, request a feature, or send a business enquiry about MoonOceans Agent.">
 
 <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/assets/icons/icon-192.png" sizes="192x192" type="image/png">
@@ -44,62 +44,64 @@
   <div class="page-head">
     <div class="wrap">
       <p class="eyebrow">Contact</p>
-      <h1>Reach us on GitHub</h1>
-      <p class="lede">There is no contact form on this site. It is a static page, so a
-         form would mean handing your message to a third-party service — and we would
-         rather not, and would rather not publish an email address either.</p>
+      <h1>Write to us</h1>
+      <p class="lede">Choose what it is about. Nothing is sent from this page — the button
+         opens GitHub, or your mail app, with your message already written.</p>
     </div>
   </div>
 
   <section>
     <div class="wrap">
 
-      <div class="creed">
-        <div class="feat">
-          <h3>Bugs, ideas, questions</h3>
-          <p>Open an issue on GitHub. It is public, so everyone can follow the answer.</p>
-          <p style="margin-top:1rem">
-            <a class="btn primary" href="https://github.com/ai-nikolai/MoonOceansAgent/issues/new?labels=&title=&body=%23%23%20What%20happened%0A%0A%0A%23%23%20What%20you%20expected%0A%0A%0A%23%23%20Your%20setup%0A-%20MoonOceans%20Agent%20version%3A%20%0A-%20OS%3A%20%0A-%20Local%20or%20SSH%3A%20">Open an issue</a>
-          </p>
-          <p class="also" style="margin-top:.9rem">
-            You will need a GitHub account. Nothing is sent until you press
-            “Submit new issue” on GitHub.
-          </p>
-        </div>
+      <form class="form" id="contact" novalidate>
 
-        <div class="feat">
-          <h3>Something private</h3>
-          <p>Use GitHub’s private vulnerability report. Only the maintainers can read it,
-             and it never becomes a public issue.</p>
-          <p style="margin-top:1rem">
-            <a class="btn" href="https://github.com/ai-nikolai/MoonOceansAgent/security/advisories/new">Send a private report</a>
-          </p>
-          <p class="also" style="margin-top:.9rem">
-            Security reports, credentials, anything you would not post in public.
-          </p>
-        </div>
-      </div>
+        <fieldset class="seg">
+          <legend>What is it about?</legend>
+          <label>
+            <input type="radio" name="kind" value="bug" checked>
+            <span>Bug report</span>
+          </label>
+          <label>
+            <input type="radio" name="kind" value="feature">
+            <span>Feature request</span>
+          </label>
+          <label>
+            <input type="radio" name="kind" value="business">
+            <span>Business</span>
+          </label>
+        </fieldset>
 
-      <h2 style="margin-top:2.6rem">Write it here first</h2>
-      <p class="lede" style="margin-bottom:1.4rem">
-        This builds the issue for you and opens GitHub with everything pre-filled —
-        nothing leaves your browser until you submit it there.
-      </p>
-
-      <form class="form" id="compose" novalidate>
         <div class="field">
-          <label for="title">Subject</label>
-          <input type="text" id="title" name="title" required
-                 placeholder="Short summary">
+          <label for="subject">Subject <span style="color:var(--faint)">(optional)</span></label>
+          <input type="text" id="subject" name="subject" placeholder="Short summary">
         </div>
+
         <div class="field">
           <label for="message">Message</label>
           <textarea id="message" name="message" required
-                    placeholder="What happened, what you expected, and your setup"></textarea>
+                    placeholder="What happened, what you expected, and anything else we should know"></textarea>
         </div>
-        <button class="btn primary" type="submit">Open as a GitHub issue</button>
+
+        <div class="field">
+          <label for="email">Your email <span style="color:var(--faint)">(optional — only used to reply)</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+
+        <button class="btn primary" type="submit" id="send">Open as a GitHub issue</button>
         <p class="status" id="status" role="status" aria-live="polite"></p>
       </form>
+
+      <p class="also" id="hint">
+        Bug reports and feature requests go to
+        <a href="https://github.com/ai-nikolai/MoonOceansAgent/issues">GitHub Issues</a> —
+        public, so everyone can follow the answer. You need a GitHub account; nothing is
+        sent until you press “Submit new issue” there.
+      </p>
+
+      <p class="also" id="hint-business" hidden>
+        Business enquiries open a new message in your own mail app. The address is not
+        written anywhere in this page: it is rebuilt in the browser when you press send.
+      </p>
 
     </div>
   </section>
@@ -119,23 +121,75 @@
 
 <script>
 (() => {
-  const form = document.getElementById("compose");
+  const REPO = "https://github.com/ai-nikolai/MoonOceansAgent";
+
+  // The business address is never written literally. Each character is stored
+  // as ord(ch) + KEY + index and rebuilt here, only when it is needed.
+  // Regenerate with: python3 ~/Desktop/Uni/.mini/email-obfuscator/encode_email.py <address>
+  const KEY = 19;
+  const ADDRESS = [129, 125, 128, 133, 131, 121, 130, 72, 141, 139, 151, 127, 141, 143, 151, 98, 138, 145, 134, 143, 147, 86, 140, 153, 152];
+  const decodeAddress = () =>
+    ADDRESS.map((v, i) => String.fromCharCode(v - KEY - i)).join("");
+
+  const form = document.getElementById("contact");
   const status = document.getElementById("status");
-  const repo = "https://github.com/ai-nikolai/MoonOceansAgent";
+  const send = document.getElementById("send");
+  const hint = document.getElementById("hint");
+  const hintBusiness = document.getElementById("hint-business");
+
+  const kind = () => form.querySelector('input[name="kind"]:checked').value;
+  const trim = (v) => (v || "").trim();
+  const firstLine = (t) => t.split("\n")[0].slice(0, 70);
+
+  const labels = {
+    bug: "Open as a GitHub issue",
+    feature: "Open as a GitHub issue",
+    business: "Open in your mail app",
+  };
+
+  form.querySelectorAll('input[name="kind"]').forEach((r) => {
+    r.addEventListener("change", () => {
+      send.textContent = labels[kind()];
+      const business = kind() === "business";
+      hint.hidden = business;
+      hintBusiness.hidden = !business;
+      status.textContent = "";
+      status.classList.remove("err");
+    });
+  });
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const title = form.title.value.trim();
-    const message = form.message.value.trim();
-    if (!title || !message) {
-      status.textContent = "Please fill in both fields.";
+    const what = kind();
+    const subject = trim(form.subject.value);
+    const message = trim(form.message.value);
+    const email = trim(form.email.value);
+
+    if (!message) {
+      status.textContent = "Please write a message first.";
       status.classList.add("err");
       return;
     }
     status.classList.remove("err");
+
+    if (what === "business") {
+      const subjectLine = subject || "Business enquiry — MoonOceans";
+      const body = message + (email ? `\n\nReply to: ${email}` : "");
+      const href = `mailto:${decodeAddress()}`
+        + `?subject=${encodeURIComponent(subjectLine)}`
+        + `&body=${encodeURIComponent(body)}`;
+      status.textContent = "Opening your mail app…";
+      window.location.href = href;
+      return;
+    }
+
+    const prefix = what === "bug" ? "bug: " : "feature: ";
+    const title = prefix + (subject || firstLine(message));
+    const body = message + (email ? `\n\n---\nReply to: ${email}` : "");
     status.textContent = "Opening GitHub — press “Submit new issue” there to send it.";
-    const url = `${repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(message)}`;
-    window.open(url, "_blank", "noopener");
+    window.open(
+      `${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`,
+      "_blank", "noopener");
   });
 })();
 

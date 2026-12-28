@@ -333,3 +333,19 @@
 .form .btn { justify-self: start; border: 0; cursor: pointer; font: inherit; }
 .status { margin-top: .2rem; font-size: .9rem; color: var(--soft); min-height: 1.4em; }
 .status.err { color: var(--ember-hi); }
+
+/* ---------- segmented choice ---------- */
+.seg { display: flex; flex-wrap: wrap; gap: .55rem; border: 0; padding: 0; margin: 0; }
+.seg legend { width: 100%; padding: 0; margin-bottom: .55rem; font-size: .85rem; color: var(--muted); }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; width: 0; height: 0; }
+.seg span {
+  display: inline-block; padding: .5rem .95rem; border-radius: 999px;
+  border: 1px solid var(--border-hi); color: var(--soft); font-size: .92rem;
+  cursor: pointer; transition: color .16s, background .16s, border-color .16s;
+}
+.seg span:hover { color: var(--ink); border-color: var(--river); }
+.seg input:checked + span {
+  color: #04101c; background: var(--river); border-color: var(--river); font-weight: 600;
+}
+.seg input:focus-visible + span { outline: 2px solid var(--river); outline-offset: 2px; }
