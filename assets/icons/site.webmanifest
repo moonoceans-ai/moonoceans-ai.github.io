@@ -1,11 +1,11 @@
 {
-  "name": "SuperAgent",
-  "short_name": "SuperAgent",
+  "name": "MoonOceans",
+  "short_name": "MoonOceans",
   "description": "A minimal, local-first desktop app for mini-code.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#140c0b",
-  "theme_color": "#e04a2c",
+  "background_color": "#050814",
+  "theme_color": "#2447a8",
   "icons": [
     {
       "src": "icon-192.png",

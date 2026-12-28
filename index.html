@@ -3,85 +3,497 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SuperAgent — a minimal, local-first desktop app for mini-code</title>
-<meta name="description" content="SuperAgent wraps mini-code's headless NDJSON protocol in a quiet, fast web UI served from your own machine and shown in a native window.">
+<title>MoonOceans — SuperAgent</title>
+<meta name="description" content="MoonOceans AI builds SuperAgent: a minimal, local-first desktop app for mini-code — served from your own machine, shown in a native window, local or over SSH.">
 
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/icons/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/assets/icons/site.webmanifest">
-<meta name="theme-color" content="#e04a2c">
+<meta name="theme-color" content="#050814">
 
-<meta property="og:title" content="SuperAgent">
+<meta property="og:title" content="MoonOceans — SuperAgent">
 <meta property="og:description" content="A minimal, local-first desktop app for mini-code.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="/assets/icons/og-image.png">
+<meta property="og:url" content="https://moonoceans.com/">
+<meta property="og:image" content="https://moonoceans.com/assets/icons/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://moonoceans.com/assets/icons/og-image.png">
 
 <style>
   :root {
-    --bg: #140c0b;
-    --panel: #1c1210;
-    --border: #2d1b17;
-    --text: #f4e8e2;
-    --soft: #dcc6bd;
-    --muted: #aa9187;
-    --accent: #e8704f;
-    --accent-hover: #f58c6b;
-    --sun: #ffc844;
+    --ink:        #eaf0ff;
+    --soft:       #b9c6e4;
+    --muted:      #8a9bbd;
+    --faint:      #5d6c8c;
+
+    --midnight:   #050814;
+    --dusk:       #0a1024;
+    --panel:      rgba(140,170,255,.045);
+    --panel-hi:   rgba(140,170,255,.085);
+    --border:     rgba(140,170,255,.16);
+    --border-hi:  rgba(140,170,255,.32);
+
+    --blue:       #5b8cff;
+    --blue-deep:  #2447a8;
+    --ember:      #e04a2c;
+    --ember-light:#ff7a52;
+    --gold:       #ffc844;
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, ui-serif, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --maxw: 1080px;
   }
+
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    background: var(--midnight);
+    color: var(--ink);
+    font: 16px/1.65 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+
+  /* ---------- atmospheric backdrop ---------- */
+  .sky {
+    position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(1100px 620px at 50% 122%, rgba(224,74,44,.55), transparent 62%),
+      radial-gradient(900px 520px at 12% -12%, rgba(91,140,255,.26), transparent 60%),
+      radial-gradient(700px 420px at 92% 6%, rgba(36,71,168,.30), transparent 62%),
+      linear-gradient(180deg, #04060f 0%, #071026 52%, #080a16 100%);
+  }
+  .sky::after {       /* starfield */
+    content: ""; position: absolute; inset: 0; opacity: .85;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.75) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 27% 42%, rgba(200,220,255,.55) 50%, transparent 51%),
+      radial-gradient(1.6px 1.6px at 41% 12%, rgba(255,255,255,.60) 50%, transparent 51%),
+      radial-gradient(1.1px 1.1px at 58% 30%, rgba(255,214,170,.55) 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 69% 9%,  rgba(255,255,255,.50) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 82% 34%, rgba(190,210,255,.50) 50%, transparent 51%),
+      radial-gradient(1.7px 1.7px at 91% 20%, rgba(255,255,255,.62) 50%, transparent 51%),
+      radial-gradient(1.1px 1.1px at 34% 61%, rgba(255,255,255,.35) 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 76% 58%, rgba(255,235,200,.40) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 52% 74%, rgba(255,255,255,.28) 50%, transparent 51%);
+  }
+  .grain {           /* paper grain, very subtle */
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    opacity: .035; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- shell ---------- */
+  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 1.5rem; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(14px) saturate(140%);
+    background: linear-gradient(180deg, rgba(5,8,20,.82), rgba(5,8,20,.35));
+    border-bottom: 1px solid rgba(140,170,255,.10);
+  }
+  header .wrap { display: flex; align-items: center; gap: 1rem; height: 62px; }
+  .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
+  .brand img { width: 26px; height: 26px; border-radius: 7px; }
+  .brand span {
+    font-family: var(--serif); font-size: 1.06rem; letter-spacing: .06em;
+  }
+  nav { margin-left: auto; display: flex; gap: 1.6rem; }
+  nav a {
+    text-decoration: none; color: var(--muted); font-size: .85rem;
+    letter-spacing: .04em; transition: color .18s;
+  }
+  nav a:hover { color: var(--ink); }
+  @media (max-width: 620px) { nav { gap: 1.1rem; } nav a { font-size: .8rem; } }
+
+  /* ---------- typography ---------- */
+  .eyebrow {
+    font-size: .72rem; letter-spacing: .30em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 1.1rem;
+  }
+  h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.012em; }
+  h1 { font-size: clamp(2.6rem, 7.4vw, 4.6rem); line-height: 1.02; margin: 0; }
+  h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.12; margin: 0 0 .7rem; }
+  h3 { font-size: .95rem; margin: 0; font-weight: 600; letter-spacing: .01em; }
+  .lede { color: var(--soft); font-size: 1.08rem; max-width: 40rem; }
+  .rule {
+    height: 1px; border: 0; margin: 0;
+    background: linear-gradient(90deg, transparent,
+                rgba(91,140,255,.35) 18%, rgba(224,74,44,.45) 55%, transparent 92%);
+  }
+
+  /* ---------- hero ---------- */
+  .hero { padding: clamp(3.5rem, 9vh, 6.5rem) 0 clamp(4rem, 9vh, 6rem); }
+  .hero .wrap {
+    display: grid; gap: clamp(2rem, 5vw, 4rem);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
     align-items: center;
-    justify-content: center;
-    gap: 2.2rem;
-    padding: 3rem 1.5rem;
-    background: radial-gradient(120% 90% at 50% 0%, #1c1210 0%, var(--bg) 60%);
-    color: var(--text);
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    text-align: center;
   }
-  .mark { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 12px 40px rgba(232,112,79,.28); }
-  h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -.02em; }
-  p.tagline { margin: 0; max-width: 34rem; color: var(--soft); font-size: 1.0625rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
-  a.btn {
-    display: inline-block; padding: .7rem 1.15rem; border-radius: 10px;
-    text-decoration: none; font-weight: 600; font-size: .95rem;
-    border: 1px solid var(--border); color: var(--text); background: var(--panel);
-    transition: border-color .15s, background .15s, color .15s;
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; text-align: center; }
+    .hero .lede { margin-inline: auto; }
+    .hero .cta { justify-content: center; }
   }
-  a.btn:hover { border-color: var(--accent); color: #fff; }
-  a.btn.primary { background: var(--accent); border-color: var(--accent); color: #1b0c09; }
-  a.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-  footer { color: var(--muted); font-size: .8125rem; }
-  footer a { color: var(--muted); }
+  .cta { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .55rem;
+    padding: .82rem 1.35rem; border-radius: 999px;
+    text-decoration: none; font-size: .92rem; font-weight: 600;
+    border: 1px solid var(--border-hi); color: var(--ink);
+    background: var(--panel); transition: transform .18s, border-color .18s, background .18s, box-shadow .25s;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: rgba(140,170,255,.55); background: var(--panel-hi); }
+  .btn.primary {
+    border-color: transparent; color: #0a0d18; font-weight: 700;
+    background: linear-gradient(135deg, #ffb347 0%, var(--ember-light) 45%, var(--ember) 100%);
+    box-shadow: 0 10px 34px rgba(224,74,44,.34);
+  }
+  .btn.primary:hover { box-shadow: 0 14px 44px rgba(224,74,44,.48); }
+  .btn.ghost { background: transparent; }
+  .meta { color: var(--faint); font-size: .8rem; letter-spacing: .04em; margin-top: 1.1rem; }
+
+  /* crescent artwork */
+  .art { position: relative; display: flex; justify-content: center; }
+  .art svg { width: min(100%, 400px); height: auto; overflow: visible; }
+  @media (prefers-reduced-motion: no-preference) {
+    .art svg { animation: drift 16s ease-in-out infinite alternate; }
+    @keyframes drift { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
+  }
+  .rise { animation: rise .9s cubic-bezier(.2,.7,.3,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+
+  /* ---------- sections ---------- */
+  section { padding: clamp(3.5rem, 8vh, 5.5rem) 0; }
+  .sec-head { margin-bottom: 2.4rem; }
+  .sec-head .lede { margin-top: .6rem; }
+
+  /* terminal */
+  .term {
+    border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    background: linear-gradient(180deg, rgba(8,14,30,.85), rgba(6,10,22,.85));
+    box-shadow: 0 22px 60px rgba(0,0,0,.45);
+  }
+  .term-bar {
+    display: flex; align-items: center; gap: .5rem; padding: .7rem 1rem;
+    border-bottom: 1px solid var(--border); background: rgba(140,170,255,.05);
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(140,170,255,.28); }
+  .dot.ember { background: var(--ember); }
+  .term-bar span { margin-left: .5rem; font-size: .74rem; letter-spacing: .1em; color: var(--faint); text-transform: uppercase; }
+  pre {
+    margin: 0; padding: 1.25rem 1.2rem; overflow-x: auto;
+    font: .875rem/1.75 var(--mono); color: var(--soft);
+  }
+  pre .p { color: var(--ember-light); user-select: none; }
+  pre .c { color: var(--faint); }
+  pre b { color: var(--ink); font-weight: 500; }
+
+  /* download grid */
+  .cards {
+    display: grid; gap: 1rem; margin-top: 2.2rem;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  }
+  a.card {
+    display: flex; flex-direction: column; gap: .35rem;
+    padding: 1.15rem 1.2rem; border-radius: 14px; text-decoration: none;
+    border: 1px solid var(--border); background: var(--panel);
+    transition: border-color .2s, background .2s, transform .2s;
+  }
+  a.card:hover { border-color: rgba(224,74,44,.55); background: var(--panel-hi); transform: translateY(-2px); }
+  .card .os { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  .card .file { font-family: var(--mono); font-size: .82rem; color: var(--soft); word-break: break-all; }
+  .card .size { margin-top: auto; padding-top: .6rem; font-size: .78rem; color: var(--faint); }
+  .card .arrow { float: right; color: var(--ember-light); }
+
+  .also { margin-top: 1.6rem; color: var(--muted); font-size: .875rem; }
+  .also code {
+    font-family: var(--mono); font-size: .82rem; padding: .15rem .45rem; border-radius: 6px;
+    background: rgba(140,170,255,.08); border: 1px solid var(--border); color: var(--soft);
+  }
+  .also a { color: var(--soft); }
+
+  /* features */
+  .grid2 { display: grid; gap: 1.6rem 2.6rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .feat h3 { display: flex; align-items: baseline; gap: .6rem; }
+  .feat .n {
+    font-family: var(--serif); font-size: .9rem; color: var(--ember-light);
+    letter-spacing: .1em;
+  }
+  .feat p { margin: .45rem 0 0; color: var(--muted); font-size: .92rem; }
+
+  /* ---------- footer ---------- */
+  footer { padding: 2.6rem 0 3.4rem; color: var(--faint); font-size: .82rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: .8rem 1.6rem; align-items: center; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+  footer .spacer { margin-left: auto; }
+  .ver { font-family: var(--mono); }
 </style>
 </head>
 <body>
-  <img class="mark" src="/assets/icons/icon-512.png" alt="SuperAgent crescent logo" width="88" height="88">
 
-  <h1>SuperAgent</h1>
+<div class="sky" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 
-  <p class="tagline">
-    A minimal, local-first desktop app for mini-code. A quiet, fast UI served
-    from your own machine and shown in a native window — local or over SSH.
-  </p>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="/assets/icons/icon-192.png" alt="" width="26" height="26">
+      <span>MoonOceans</span>
+    </a>
+    <nav>
+      <a href="#distribution">Distribution</a>
+      <a href="#craft">Craft</a>
+      <a href="https://github.com/ai-nikolai/SuperAgent">Source</a>
+    </nav>
+  </div>
+</header>
 
-  <div class="actions">
-    <a class="btn primary" href="https://github.com/ai-nikolai/SuperAgent/releases/latest">Download</a>
-    <a class="btn" href="https://github.com/ai-nikolai/SuperAgent">Source on GitHub</a>
-    <a class="btn" href="https://pypi.org/project/superagent-desktop/">PyPI</a>
+<main>
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="rise">
+        <p class="eyebrow">MoonOceans AI</p>
+        <h1>SuperAgent</h1>
+        <p class="lede">
+          A minimal, local-first desktop app for mini-code. A quiet, fast
+          interface served from your own machine and shown in a native window —
+          local or over SSH.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#distribution">Download&nbsp;· <span class="ver">v0.1.48</span></a>
+          <a class="btn ghost" href="https://github.com/ai-nikolai/SuperAgent">Read the source</a>
+        </div>
+        <p class="meta">AGPL-3.0 · macOS · Linux · Windows · Python 3.10+</p>
+      </div>
+
+      <div class="art rise" style="animation-delay:.12s">
+        <svg viewBox="0 0 400 400" role="img" aria-label="A crescent moon in a blue and red solar gradient">
+          <defs>
+            <linearGradient id="solar" x1="0" y1="0" x2="0.35" y2="1">
+              <stop offset="0" stop-color="#5b8cff"/>
+              <stop offset=".48" stop-color="#8a6cf0"/>
+              <stop offset="1" stop-color="#e04a2c"/>
+            </linearGradient>
+            <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9ab6ff" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#ff7a52" stop-opacity=".55"/>
+            </linearGradient>
+            <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#ff7a52" stop-opacity=".45"/>
+              <stop offset=".55" stop-color="#e04a2c" stop-opacity=".14"/>
+              <stop offset="1" stop-color="#e04a2c" stop-opacity="0"/>
+            </radialGradient>
+            <mask id="crescent">
+              <circle cx="200" cy="200" r="118" fill="#fff"/>
+              <circle cx="243" cy="163" r="101" fill="#000"/>
+            </mask>
+            <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="26"/>
+            </filter>
+          </defs>
+
+          <circle cx="200" cy="200" r="186" fill="url(#glow)" filter="url(#soft)"/>
+          <circle cx="200" cy="200" r="136" fill="none" stroke="url(#rim)" stroke-width="1"/>
+          <circle cx="200" cy="200" r="168" fill="none" stroke="url(#rim)" stroke-width=".6" stroke-opacity=".5"/>
+          <circle cx="200" cy="200" r="118" fill="url(#solar)" mask="url(#crescent)"/>
+
+          <g fill="#fff">
+            <circle cx="52" cy="96" r="1.6" opacity=".7"/>
+            <circle cx="332" cy="74" r="1.3" opacity=".5"/>
+            <circle cx="318" cy="286" r="1.8" opacity=".6"/>
+            <circle cx="74" cy="298" r="1.2" opacity=".45"/>
+            <circle cx="150" cy="40" r="1.1" opacity=".5"/>
+          </g>
+        </svg>
+      </div>
+    </div>
   </div>
 
-  <footer>
-    Built by <a href="https://github.com/moonoceans-ai">MoonOceans AI</a>
-  </footer>
+  <hr class="rule">
+
+  <!-- ============ DISTRIBUTION ============ -->
+  <section id="distribution">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The distribution</p>
+        <h2>Take SuperAgent home</h2>
+        <p class="lede">
+          One command installs the standalone build on macOS or Linux; Windows has
+          its own one-liner. Prefer a desktop bundle? Grab the installer for your
+          platform below.
+        </p>
+      </div>
+
+      <div class="term">
+        <div class="term-bar">
+          <i class="dot ember"></i><i class="dot"></i><i class="dot"></i>
+          <span>terminal</span>
+        </div>
+<pre><span class="c"># macOS · Linux</span>
+<span class="p">$</span> curl -fsSL <b>https://moonoceans.com/install.sh</b> | sh
+
+<span class="c"># Windows (PowerShell)</span>
+<span class="p">></span> irm <b>https://moonoceans.com/install.ps1</b> | iex
+
+<span class="c"># …or from PyPI</span>
+<span class="p">$</span> pipx install superagent-desktop</pre>
+      </div>
+
+      <div class="cards">
+        <a class="card" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-0.1.48-macos-arm64.dmg" data-asset="SuperAgent-{v}-macos-arm64.dmg">
+          <span class="os">macOS · Apple silicon</span>
+          <span class="file">SuperAgent-0.1.48-macos-arm64.dmg<span class="arrow">↓</span></span>
+          <span class="size">10.1 MB · desktop bundle</span>
+        </a>
+        <a class="card" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-0.1.48-macos-universal.dmg" data-asset="SuperAgent-{v}-macos-universal.dmg">
+          <span class="os">macOS · Universal</span>
+          <span class="file">SuperAgent-0.1.48-macos-universal.dmg<span class="arrow">↓</span></span>
+          <span class="size">16.0 MB · Intel + Apple silicon</span>
+        </a>
+        <a class="card" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-0.1.48-linux-x86_64.deb" data-asset="SuperAgent-{v}-linux-x86_64.deb">
+          <span class="os">Linux · x86_64</span>
+          <span class="file">SuperAgent-0.1.48-linux-x86_64.deb<span class="arrow">↓</span></span>
+          <span class="size">24.6 MB · also .tar.gz</span>
+        </a>
+        <a class="card" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SuperAgent-0.1.48-windows-x64.zip" data-asset="SuperAgent-{v}-windows-x64.zip">
+          <span class="os">Windows · x64</span>
+          <span class="file">SuperAgent-0.1.48-windows-x64.zip<span class="arrow">↓</span></span>
+          <span class="size">10.6 MB · desktop bundle</span>
+        </a>
+        <a class="card" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/superagent-macos-arm64">
+          <span class="os">Standalone · macOS arm64</span>
+          <span class="file">superagent-macos-arm64<span class="arrow">↓</span></span>
+          <span class="size">9.9 MB · single file, no Python</span>
+        </a>
+        <a class="card" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/superagent-linux-x86_64">
+          <span class="os">Standalone · Linux</span>
+          <span class="file">superagent-linux-x86_64<span class="arrow">↓</span></span>
+          <span class="size">25.0 MB · single file, no Python</span>
+        </a>
+        <a class="card" href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/superagent-windows-x64.exe">
+          <span class="os">Standalone · Windows</span>
+          <span class="file">superagent-windows-x64.exe<span class="arrow">↓</span></span>
+          <span class="size">10.8 MB · single file, no Python</span>
+        </a>
+        <a class="card" href="https://pypi.org/project/superagent-desktop/">
+          <span class="os">Python · 3.10+</span>
+          <span class="file">pipx install superagent-desktop<span class="arrow">↗</span></span>
+          <span class="size">PyPI · pinned mini-code runtime</span>
+        </a>
+      </div>
+
+      <p class="also">
+        Every build is published on
+        <a href="https://github.com/ai-nikolai/SuperAgent/releases/latest">GitHub Releases</a>
+        with a
+        <a href="https://github.com/ai-nikolai/SuperAgent/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
+        manifest. The installer scripts are mirrored at
+        <a href="/install.sh"><code>/install.sh</code></a> and
+        <a href="/install.ps1"><code>/install.ps1</code></a>.
+      </p>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ============ CRAFT ============ -->
+  <section id="craft">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The craft</p>
+        <h2>Quiet software, by design</h2>
+      </div>
+
+      <div class="grid2">
+        <div class="feat">
+          <h3><span class="n">01</span> Local and remote hosts</h3>
+          <p>Every conversation is a mini-code process speaking the same JSON
+             protocol over a local pipe or <code>ssh -T</code>. Sessions, tools,
+             permissions and files live on the host that owns the project.</p>
+        </div>
+        <div class="feat">
+          <h3><span class="n">02</span> A native window</h3>
+          <p>On macOS SuperAgent compiles a tiny cached <code>WKWebView</code>
+             shell with the system Swift toolchain — no browser tab, no Chromium
+             download.</p>
+        </div>
+        <div class="feat">
+          <h3><span class="n">03</span> Every session setting</h3>
+          <p>Models, generation limits, plan strategy, compaction, tool and
+             permission flags — each with a plain-language explanation, applied
+             safely at the next turn boundary.</p>
+        </div>
+        <div class="feat">
+          <h3><span class="n">04</span> In-app updates</h3>
+          <p>Pip installs update from PyPI; standalone builds check GitHub
+             Releases, verify the checksum, replace themselves and reload.</p>
+        </div>
+        <div class="feat">
+          <h3><span class="n">05</span> Minimal dependencies</h3>
+          <p>A stdlib HTTP/SSE server and a vanilla HTML/CSS/JS interface. No
+             build step, no framework, no telemetry.</p>
+        </div>
+        <div class="feat">
+          <h3><span class="n">06</span> Two themes, one accent</h3>
+          <p>Solar Light and Solar Night — warm paper by day, ember-lit night
+             by night, with the crescent mark inheriting the accent.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> MoonOceans AI</span>
+    <a href="https://github.com/moonoceans-ai">github.com/moonoceans-ai</a>
+    <a href="https://github.com/ai-nikolai/SuperAgent">SuperAgent source</a>
+    <span class="spacer"></span>
+    <span class="ver" id="ver-badge">SuperAgent v0.1.48</span>
+  </div>
+</footer>
+
+<script>
+// Progressive enhancement: refresh the pinned version from the GitHub API.
+// If the API is unreachable or rate-limited (60 req/h per IP, unauthenticated),
+// the statically pinned v0.1.48 links above remain valid — old release assets
+// are never removed, so a stale pin simply 404s nothing.
+(async () => {
+  const V = "0.1.48";
+  try {
+    const res = await fetch("https://api.github.com/repos/ai-nikolai/SuperAgent/releases/latest");
+    if (!res.ok) return;
+    const tag = (await res.json()).tag_name || "";
+    const v = tag.replace(/^v/, "");
+    if (!v || v === V) return;
+
+    const base = "https://github.com/ai-nikolai/SuperAgent/releases/latest/download/";
+    document.querySelectorAll("[data-asset]").forEach((el) => {
+      const tpl = el.getAttribute("data-asset");
+      const name = tpl.replace("{v}", v);
+      el.setAttribute("href", base + name);
+      const file = el.querySelector(".file");
+      if (file) file.textContent = name;
+    });
+    document.querySelectorAll(".ver").forEach((el) => { el.textContent = "v" + v; });
+    const badge = document.getElementById("ver-badge");
+    if (badge) badge.textContent = "SuperAgent v" + v;
+  } catch (e) { /* offline: keep the pinned links */ }
+})();
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>

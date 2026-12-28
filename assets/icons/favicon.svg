@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#e04a2c"/>
-      <stop offset="1" stop-color="#ad251a"/>
+      <stop offset="0" stop-color="#2447a8"/>
+      <stop offset="1" stop-color="#e04a2c"/>
     </linearGradient>
     <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffea8e"/>
+      <stop offset="0" stop-color="#fff6d8"/>
       <stop offset="1" stop-color="#ffc844"/>
     </linearGradient>
   </defs>
