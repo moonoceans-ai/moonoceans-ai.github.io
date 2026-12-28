@@ -1,7 +1,7 @@
 {
   "name": "MoonOceans Agent",
   "short_name": "MoonOceans Agent",
-  "description": "A minimal, local-first desktop app for mini-code.",
+  "description": "A quiet companion for the work of the pen.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#04101c",

@@ -6,8 +6,9 @@
 <title>MoonOceans Agent</title>
 <meta name="description" content="An instrument for the work of the pen. MoonOceans Agent (formerly SuperAgent) — a quiet, local-first desktop app for mini-code.">
 
-<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="/assets/icons/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/assets/icons/site.webmanifest">
 <meta name="theme-color" content="#071726">
@@ -180,21 +181,15 @@
   .meta { color: var(--faint); font-size: .84rem; margin-top: 1.15rem; letter-spacing: .01em; }
 
   .art { display: flex; justify-content: center; }
-  .plate {
-    position: relative; width: min(100%, 400px); aspect-ratio: 1;
-    border-radius: 26px; overflow: hidden;
-    box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(127,201,232,.16),
-                0 0 90px rgba(232,112,79,.22);
+  .art .logo {
+    display: block; width: min(100%, 400px); height: auto;
+    filter: drop-shadow(0 26px 58px rgba(0,0,0,.55))
+            drop-shadow(0 0 64px rgba(232,112,79,.26));
   }
-  .plate svg { display: block; width: 100%; height: 100%; }
-  .plate::after {
-    content: ""; position: absolute; left: 34%; right: 34%; top: 60%; bottom: 0;
-    background: linear-gradient(180deg, rgba(255,184,154,.35), rgba(127,201,232,.18) 55%, transparent);
-    filter: blur(6px); opacity: .9;
-    animation: shimmer 7s ease-in-out infinite alternate;
+  @media (prefers-reduced-motion: no-preference) {
+    .art .logo { animation: float 14s ease-in-out infinite alternate; }
+    @keyframes float { from { transform: translateY(-5px) } to { transform: translateY(5px) } }
   }
-  @keyframes shimmer { from { opacity: .35; transform: translateY(-4px) } to { opacity: .95; transform: translateY(3px) } }
-  @media (prefers-reduced-motion: reduce) { .plate::after { animation: none } }
 
   .rise { animation: rise .85s cubic-bezier(.2,.7,.3,1) both; }
   @keyframes rise { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
@@ -346,8 +341,7 @@
         <p class="eyebrow">MoonOceans AI</p>
         <h1>MoonOceans&nbsp;Agent</h1>
         <p class="lede">A quiet companion for the work of the pen.</p>
-        <p class="lede">Gentle with your attention — everything you write stays
-           with you, on the machine you chose.</p>
+        <p class="lede">Everything you write stays with you, on the machine you chose.</p>
         <div class="cta">
           <a class="btn primary" href="#distribution">Download&nbsp;· <span class="ver">v0.2.0</span></a>
           <a class="btn" href="https://github.com/ai-nikolai/MoonOceansAgent">Read the source</a>
@@ -356,41 +350,8 @@
       </div>
 
       <div class="art rise" style="animation-delay:.12s">
-        <div class="plate">
-          <svg viewBox="0 0 64 64" role="img" aria-label="A red crescent moon over the night ocean with a moon river">
-            <defs>
-              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#08182a"/><stop offset="1" stop-color="#16344f"/>
-              </linearGradient>
-              <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#0b2438"/><stop offset="1" stop-color="#030a12"/>
-              </linearGradient>
-              <radialGradient id="moon" cx="0.35" cy="0.28" r="0.85">
-                <stop offset="0" stop-color="#ff8a63"/><stop offset="1" stop-color="#b3372a"/>
-              </radialGradient>
-              <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#ffb89a" stop-opacity="0.95"/>
-                <stop offset="0.45" stop-color="#7fc9e8" stop-opacity="0.82"/>
-                <stop offset="1" stop-color="#4a9fd0" stop-opacity="0.32"/>
-              </linearGradient>
-              <mask id="crescent" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-                <circle cx="32" cy="22" r="10.5" fill="#fff"/>
-                <circle cx="26.4" cy="17.9" r="9.2" fill="#000"/>
-              </mask>
-            </defs>
-            <rect width="64" height="64" fill="url(#sky)"/>
-            <circle cx="32" cy="22" r="16" fill="#e0402a" opacity="0.16"/>
-            <circle cx="32" cy="22" r="10.5" fill="url(#moon)" mask="url(#crescent)"/>
-            <path d="M0 38.5 q8 -2.6 16 0 t16 0 t16 0 t16 0 V64 H0 Z" fill="url(#sea)"/>
-            <path d="M28.4 38.5 L35.6 38.5 L40.6 64 L23.4 64 Z" fill="url(#river)"/>
-            <g stroke="#cfeaf7" stroke-linecap="round" opacity="0.5">
-              <path d="M26.6 43 h11" stroke-width="1.1"/>
-              <path d="M25 48 h14.5" stroke-width="1.1"/>
-              <path d="M27.5 52.5 h9.5" stroke-width="1"/>
-              <path d="M24.4 57 h15.2" stroke-width="1"/>
-            </g>
-          </svg>
-        </div>
+        <img class="logo" src="/assets/icons/icon-512.png" width="512" height="512"
+             alt="The MoonOceans mark: a red crescent moon over the night ocean with a moon river">
       </div>
     </div>
   </div>
@@ -405,7 +366,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Distribution</p>
-        <h2>It’s yours to take.</h2>
+        <h2>It’s yours.</h2>
         <p class="lede">One command, or one file — no account, no sign-in. Come in.</p>
       </div>
 
@@ -472,7 +433,7 @@
         <a href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest">GitHub Releases</a>,
         with a
         <a href="https://github.com/ai-nikolai/MoonOceansAgent/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
-        so you can check what you took. The scripts are kept here too —
+        so you can check what you downloaded. The scripts are kept here too —
         <a href="/install.sh"><code>/install.sh</code></a> and
         <a href="/install.ps1"><code>/install.ps1</code></a> — and they install a
         command called <code>moonoceans</code>.
