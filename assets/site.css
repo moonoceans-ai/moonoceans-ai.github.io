@@ -320,32 +320,58 @@
 }
 
 /* ---------- contact form ---------- */
-.form { display: grid; gap: 1rem; max-width: 32rem; margin-top: 1.8rem; }
-.field { display: grid; gap: .4rem; }
-.field label { font-size: .85rem; color: var(--muted); }
-.field input, .field textarea {
-  font: inherit; font-size: .95rem; color: var(--ink);
-  background: rgba(4,16,28,.55); border: 1px solid var(--border-hi);
-  border-radius: 12px; padding: .75rem .9rem;
+.form {
+  position: relative; display: grid; gap: 1.15rem;
+  max-width: 34rem; margin-top: 2rem;
+  padding: 1.7rem 1.7rem 1.5rem;
+  border: 1px solid var(--border); border-radius: 18px;
+  background: linear-gradient(180deg, rgba(127,201,232,.06), rgba(4,16,28,.32) 38%, rgba(4,16,28,.52));
+  box-shadow: 0 26px 60px rgba(0,0,0,.35);
 }
-.field textarea { min-height: 9rem; resize: vertical; }
-.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--river); }
-.form .btn { justify-self: start; border: 0; cursor: pointer; font: inherit; }
-.status { margin-top: .2rem; font-size: .9rem; color: var(--soft); min-height: 1.4em; }
+.form::before {                        /* hairline of light along the top edge */
+  content: ""; position: absolute; left: 16px; right: 16px; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(127,201,232,.55) 35%,
+                              rgba(232,112,79,.45) 65%, transparent);
+}
+.field { display: grid; gap: .5rem; }
+.label {
+  font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+}
+.label i { font-style: normal; letter-spacing: .02em; text-transform: none; color: var(--faint); }
+.field input, .field textarea {
+  font: inherit; font-size: .97rem; line-height: 1.6; color: var(--ink);
+  background: rgba(4,16,28,.55); border: 1px solid var(--border-hi);
+  border-radius: 12px; padding: .82rem 1rem;
+  transition: border-color .18s, box-shadow .18s, background .18s;
+}
+.field input:hover, .field textarea:hover { border-color: rgba(127,201,232,.45); }
+.field input:focus, .field textarea:focus {
+  outline: none; border-color: var(--river); background: rgba(4,16,28,.8);
+  box-shadow: 0 0 0 4px rgba(127,201,232,.13);
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--faint); }
+.field textarea { min-height: 10.5rem; resize: vertical; }
+.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: .35rem; }
+.form .btn { border: 0; cursor: pointer; font: inherit; }
+.status { margin: 0; font-size: .9rem; color: var(--soft); min-height: 1.4em; }
 .status.err { color: var(--ember-hi); }
+@media (max-width: 480px) { .form { padding: 1.25rem 1.1rem 1.15rem; } }
 
 /* ---------- segmented choice ---------- */
-.seg { display: flex; flex-wrap: wrap; gap: .55rem; border: 0; padding: 0; margin: 0; }
-.seg legend { width: 100%; padding: 0; margin-bottom: .55rem; font-size: .85rem; color: var(--muted); }
+.seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
 .seg label { position: relative; }
 .seg input { position: absolute; opacity: 0; width: 0; height: 0; }
 .seg span {
-  display: inline-block; padding: .5rem .95rem; border-radius: 999px;
-  border: 1px solid var(--border-hi); color: var(--soft); font-size: .92rem;
-  cursor: pointer; transition: color .16s, background .16s, border-color .16s;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: .62rem .7rem; border-radius: 11px; font-size: .9rem; cursor: pointer;
+  color: var(--soft); border: 1px solid var(--border-hi); background: rgba(4,16,28,.45);
+  transition: color .16s, border-color .16s, background .16s, box-shadow .2s;
 }
 .seg span:hover { color: var(--ink); border-color: var(--river); }
 .seg input:checked + span {
-  color: #04101c; background: var(--river); border-color: var(--river); font-weight: 600;
+  color: #04101c; font-weight: 600; border-color: transparent;
+  background: linear-gradient(120deg, #b7dff0, var(--river) 72%);
+  box-shadow: 0 6px 20px rgba(127,201,232,.24);
 }
 .seg input:focus-visible + span { outline: 2px solid var(--river); outline-offset: 2px; }
+@media (max-width: 460px) { .seg { grid-template-columns: 1fr; } }
