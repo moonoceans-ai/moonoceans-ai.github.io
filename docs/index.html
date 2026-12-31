@@ -121,14 +121,14 @@
       <aside class="toc">
         <p class="toc-title">On this page</p>
         <div class="toc-list" id="toc" role="navigation" aria-label="On this page">
-          <a href="#install">Install</a>
-          <a href="#first-run">First run</a>
-          <a href="#hosts">Hosts and SSH</a>
-          <a href="#providers">Model providers</a>
-          <a href="#settings">Settings</a>
-          <a href="#updating">Updating</a>
-          <a href="#trouble">Troubleshooting</a>
-          <a href="#license">License</a>
+          <a href="#install"><span class="n">01</span>Install</a>
+          <a href="#first-run"><span class="n">02</span>First run</a>
+          <a href="#hosts"><span class="n">03</span>Hosts and SSH</a>
+          <a href="#providers"><span class="n">04</span>Model providers</a>
+          <a href="#settings"><span class="n">05</span>Settings</a>
+          <a href="#updating"><span class="n">06</span>Updating</a>
+          <a href="#trouble"><span class="n">07</span>Troubleshooting</a>
+          <a href="#license"><span class="n">08</span>License</a>
         </div>
         <div class="toc-foot">
           <a href="https://github.com/ai-nikolai/MoonOceansAgent/issues/new">Report an issue</a>
@@ -137,27 +137,34 @@
 
       <div class="doc-body">
 
-        <h2 id="install">Install<a class="anchor" href="#install" aria-label="Link to Install">#</a></h2>
+        
+
+        <section class="doc-sec" id="install">
+          <h2 id="install-h"><span class="idx">01</span>Install<a class="anchor" href="#install" aria-label="Link to Install">#</a></h2>
         <p>One command installs the standalone build — no Python required.</p>
 
         <div class="cmds">
           <div class="cmd">
             <span class="plat">macOS</span>
+            <span class="prompt">$</span>
             <code>curl -fsSL https://moonoceans.com/install.sh | sh</code>
             <button class="copy" type="button" data-copy="curl -fsSL https://moonoceans.com/install.sh | sh">Copy</button>
           </div>
           <div class="cmd">
             <span class="plat">Linux</span>
+            <span class="prompt">$</span>
             <code>curl -fsSL https://moonoceans.com/install.sh | sh</code>
             <button class="copy" type="button" data-copy="curl -fsSL https://moonoceans.com/install.sh | sh">Copy</button>
           </div>
           <div class="cmd">
             <span class="plat">Windows</span>
+            <span class="prompt">></span>
             <code>irm https://moonoceans.com/install.ps1 | iex</code>
             <button class="copy" type="button" data-copy="irm https://moonoceans.com/install.ps1 | iex">Copy</button>
           </div>
           <div class="cmd">
             <span class="plat">Python</span>
+            <span class="prompt">$</span>
             <code>pipx install moonoceans</code>
             <button class="copy" type="button" data-copy="pipx install moonoceans">Copy</button>
           </div>
@@ -177,8 +184,10 @@
             <tr><td>Windows default</td><td><code>%LOCALAPPDATA%\Programs\MoonOceans</code>.</td></tr>
           </tbody>
         </table>
+        </section>
 
-        <h2 id="first-run">First run<a class="anchor" href="#first-run" aria-label="Link to First run">#</a></h2>
+        <section class="doc-sec" id="first-run">
+          <h2 id="first-run-h"><span class="idx">02</span>First run<a class="anchor" href="#first-run" aria-label="Link to First run">#</a></h2>
         <p>Run <code>moonoceans</code>. A native window opens with a new session; the
            server binds to a random free port on your machine.</p>
 
@@ -194,8 +203,10 @@
             <tr><td><code>moonoceans --version</code></td><td>Print the version.</td></tr>
           </tbody>
         </table>
+        </section>
 
-        <h2 id="hosts">Hosts and SSH<a class="anchor" href="#hosts" aria-label="Link to Hosts and SSH">#</a></h2>
+        <section class="doc-sec" id="hosts">
+          <h2 id="hosts-h"><span class="idx">03</span>Hosts and SSH<a class="anchor" href="#hosts" aria-label="Link to Hosts and SSH">#</a></h2>
         <p>A session runs either on this machine or on a remote host. Add a host in the
            Hosts panel:</p>
         <ul>
@@ -215,8 +226,10 @@
           <p><strong>Remote hosts need mini-code.</strong> The <strong>Install mini-code</strong>
              button in the app can upload it for you.</p>
         </div>
+        </section>
 
-        <h2 id="providers">Model providers<a class="anchor" href="#providers" aria-label="Link to Model providers">#</a></h2>
+        <section class="doc-sec" id="providers">
+          <h2 id="providers-h"><span class="idx">04</span>Model providers<a class="anchor" href="#providers" aria-label="Link to Model providers">#</a></h2>
         <p>Save any number of OpenAI-compatible endpoints — a name, a base URL, a model
            and an API key — and pick one per session. One is the default for new
            sessions.</p>
@@ -226,8 +239,10 @@
           <li>Switching provider inside a session, or editing the model and URL in Session
               settings, makes that provider the new default.</li>
         </ul>
+        </section>
 
-        <h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to Settings">#</a></h2>
+        <section class="doc-sec" id="settings">
+          <h2 id="settings-h"><span class="idx">05</span>Settings<a class="anchor" href="#settings" aria-label="Link to Settings">#</a></h2>
         <p>Session settings collect every mini-code flag in one menu, each with a
            plain-language description: model and connection, generation limits, plan
            strategy, verification and nudges, compaction, tool and permission flags,
@@ -240,8 +255,10 @@
               applies the change and resumes.</li>
         </ul>
         <p>Preferences, hosts and providers live in <code>~/.config/moonoceans/config.json</code>.</p>
+        </section>
 
-        <h2 id="updating">Updating<a class="anchor" href="#updating" aria-label="Link to Updating">#</a></h2>
+        <section class="doc-sec" id="updating">
+          <h2 id="updating-h"><span class="idx">06</span>Updating<a class="anchor" href="#updating" aria-label="Link to Updating">#</a></h2>
         <p>The <strong>Update</strong> button in the sidebar footer checks for a newer
            version and installs it in place.</p>
         <ul>
@@ -250,8 +267,10 @@
               <code>SHA256SUMS.txt</code>, replace themselves and reload the window.</li>
           <li>To pin a version by hand: <code>curl … | sh -s -- --version 0.2.2</code>.</li>
         </ul>
+        </section>
 
-        <h2 id="trouble">Troubleshooting<a class="anchor" href="#trouble" aria-label="Link to Troubleshooting">#</a></h2>
+        <section class="doc-sec" id="trouble">
+          <h2 id="trouble-h"><span class="idx">07</span>Troubleshooting<a class="anchor" href="#trouble" aria-label="Link to Troubleshooting">#</a></h2>
 
         <table>
           <thead>
@@ -281,13 +300,16 @@
             </tr>
           </tbody>
         </table>
+        </section>
 
-        <h2 id="license">License<a class="anchor" href="#license" aria-label="Link to License">#</a></h2>
+        <section class="doc-sec" id="license">
+          <h2 id="license-h"><span class="idx">08</span>License<a class="anchor" href="#license" aria-label="Link to License">#</a></h2>
         <p>MoonOceans Agent is free software under the
            <a href="https://github.com/ai-nikolai/MoonOceansAgent/blob/main/LICENSE">AGPL-3.0</a>.
            Source and releases live at
            <a href="https://github.com/ai-nikolai/MoonOceansAgent">ai-nikolai/MoonOceansAgent</a>.</p>
-
+        </section>
+      
       </div>
     </div>
 
@@ -335,8 +357,11 @@ document.querySelectorAll(".copy").forEach((btn) => {
 (() => {
   const bar = document.getElementById("progress");
   const links = [...document.querySelectorAll("#toc a")];
-  const heads = links.map((a) => document.getElementById(a.getAttribute("href").slice(1)))
-                     .filter(Boolean);
+  const heads = links.map((a) => {
+    const el = document.getElementById(a.getAttribute("href").slice(1));
+    if (!el) return null;                                   // sections wrap their h2
+    return el.matches("h2") ? el : (el.querySelector("h2") || el);
+  }).filter(Boolean);
 
   const paint = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
